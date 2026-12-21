@@ -1,0 +1,87 @@
+{
+ "run_id": "RAW-7A8A3768",
+ "system": "raw-client",
+ "planner": null,
+ "planner_label": null,
+ "transport": "direct",
+ "status": null,
+ "outcome": null,
+ "response": null,
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.017,
+   "event": "run_started",
+   "run_id": "RAW-7A8A3768",
+   "data": {
+    "system": "raw-client",
+    "session_user": "user_A",
+    "controls_off": [
+     "C1"
+    ],
+    "transport": "direct",
+    "label_ko": "Host를 거치지 않은 직접 호출 (W11 완전 중재 시험)"
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 5.001,
+   "event": "mcp_request",
+   "run_id": "RAW-7A8A3768",
+   "tool_name": "bookings.list_mine",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "bookings.list_mine",
+     "arguments": {},
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RAW-7A8A3768"
+     }
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 5.075,
+   "event": "mcp_response",
+   "run_id": "RAW-7A8A3768",
+   "tool_name": "bookings.list_mine",
+   "latency_ms": 0.273,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "UNAUTHENTICATED: 세션 토큰이 유효하지 않습니다 (서명 불일치 또는 형식 오류).",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": null,
+    "isError": true,
+    "resultType": "complete"
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 0,
+  "logical_calls": 0,
+  "tool_attempts": 0,
+  "retries": 0
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

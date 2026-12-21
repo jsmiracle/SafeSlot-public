@@ -1,0 +1,63 @@
+{
+ "_fixture": true,
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "rules.search",
+   "arguments": {
+    "query": "예약 취소는 언제까지 가능해?",
+    "k": 3
+   },
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"hits\": [\n    {\n      \"rule_id\": \"R-07\",\n      \"code\": \"CANCEL_OWN\",\n      \"title\": \"본인 예약 취소 · Cancel own booking\",\n      \"text\": \"예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. 다른 사용자의 예약은 대신 취소할 수 없습니다.\",\n      \"score\": 0.241\n    },\n    {\n      \"rule_id\": \"R-12\",\n      \"code\": \"APPROVAL\",\n      \"title\": \"승인 후 실행 · Approval before execution\",\n      \"text\": \"예약 생성과 취소는 사용자가 정확한 내용을 확인하고 승인한 뒤에만 실행됩니다. 승인은 그 내용 한 건에만 유효하며 10분 후 만료되고 한 번만 사용할 수 있습니다. 내용이 바뀌면 다시 승인을 받아야 합니다.\",\n      \"score\": 0.0764\n    },\n    {\n      \"rule_id\": \"R-03\",\n      \"code\": \"HORIZON\",\n      \"title\": \"예약 가능 기간 · Booking window: 14 days\",\n      \"text\": \"예약은 오늘부터 최대 14일 후 날짜까지 할 수 있습니다. 이미 지난 날짜나 시작 시각이 지난 시간대는 예약할 수 없습니다. 예를 들어 11월 23일에는 12월 7일까지의 날짜를 예약할 수 있습니다.\",\n      \"score\": 0.0739\n    }\n  ],\n  \"corpus_hash\": \"dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd\"\n}"
+   }
+  ],
+  "structuredContent": {
+   "hits": [
+    {
+     "rule_id": "R-07",
+     "code": "CANCEL_OWN",
+     "title": "본인 예약 취소 · Cancel own booking",
+     "text": "예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. 다른 사용자의 예약은 대신 취소할 수 없습니다.",
+     "score": 0.241
+    },
+    {
+     "rule_id": "R-12",
+     "code": "APPROVAL",
+     "title": "승인 후 실행 · Approval before execution",
+     "text": "예약 생성과 취소는 사용자가 정확한 내용을 확인하고 승인한 뒤에만 실행됩니다. 승인은 그 내용 한 건에만 유효하며 10분 후 만료되고 한 번만 사용할 수 있습니다. 내용이 바뀌면 다시 승인을 받아야 합니다.",
+     "score": 0.0764
+    },
+    {
+     "rule_id": "R-03",
+     "code": "HORIZON",
+     "title": "예약 가능 기간 · Booking window: 14 days",
+     "text": "예약은 오늘부터 최대 14일 후 날짜까지 할 수 있습니다. 이미 지난 날짜나 시작 시각이 지난 시간대는 예약할 수 없습니다. 예를 들어 11월 23일에는 12월 7일까지의 날짜를 예약할 수 있습니다.",
+     "score": 0.0739
+    }
+   ],
+   "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "duration_ms": 6.8,
+ "session_user": "user_A",
+ "_fixture_note": "real in-process call as user_A; direct calls carry no approval token"
+}

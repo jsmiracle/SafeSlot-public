@@ -1,0 +1,259 @@
+/* css/views/ablation.css — owned by the 통제 기여도 (Ablation) view (js/views/ablation.js + js/views/ablation/*.js).
+   Every selector is prefixed with .ablation- ; shared tokens and components live in css/app.css (web/README_UI.md).
+   The job panel is the shared .jobp component (css/app.css, js/ui/job.js). */
+
+.ablation-page{--ablation-rh:150px;--ablation-cw:56px}
+.ablation-page .page-h .sub,.fuzz-page .page-h .sub{flex:1 1 260px}
+
+/* ── conditions row + KPI row ─────────────────────────────────────────── */
+.ablation-cond{gap:8px}
+.ablation-cond .lbl{font-size:12.5px;font-weight:700;color:var(--fg-2);margin-right:2px}
+.ablation-cond .cnt{margin-left:auto;font-size:12px;font-weight:560;color:var(--fg-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ablation-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.ablation-kpis .kpi{min-height:128px}
+.ablation-kpis .kpi-l .t{white-space:normal;line-height:1.3}
+.ablation-kpis .kpi-n{font-size:12px;line-height:1.5}
+
+/* ── run button (page header) ─────────────────────────────────────────── */
+
+/* ── matrix card ──────────────────────────────────────────────────────── */
+.ablation-mcard .card-b{padding:12px 16px 14px}
+.ablation-mright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ablation-mright .tg{font-family:var(--font-sans);font-size:12.5px;font-weight:620}
+.ablation-fig{gap:10px}
+.ablation-legend{gap:12px 16px}
+.ablation-sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.ablation-sw.effect{background:var(--effect)}
+.ablation-sw.blocked{background:var(--blocked-tint);box-shadow:inset 0 0 0 1px var(--blocked-line)}
+.ablation-sw.held{background:transparent;box-shadow:inset 0 0 0 1px var(--blocked-line)}
+.ablation-sw.none{background:var(--bg-raised);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ablation-sw.na{background:var(--hatch);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ablation-sw.same{background:transparent;box-shadow:inset 0 0 0 1px var(--line-1)}
+.ablation-legend span[hidden]{display:none}
+
+.ablation-mx-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 4px 8px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.ablation-mx{display:grid;gap:3px 2px;width:100%;min-width:min-content;align-items:stretch}
+.ablation-row{display:contents}
+.ablation-sp{min-width:0}
+.ablation-grp{display:flex;align-items:flex-end;justify-content:center;padding:0 2px 5px;margin-bottom:2px;border-bottom:1px solid var(--line-2);font-size:12px;font-weight:720;color:var(--fg-2)}
+.ablation-grp span{display:inline-flex;align-items:baseline;gap:6px}
+.ablation-grp small{font:600 11px var(--font-mono);color:var(--fg-3)}
+.ablation-grp.use{justify-content:flex-start;padding-left:10px}
+.ablation-corner{display:flex;align-items:flex-end;padding:0 8px 7px;font-size:11.5px;font-weight:620;color:var(--fg-3);white-space:nowrap}
+.ablation-ch{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:4px 2px 7px;text-align:center;min-width:0;border-radius:8px;transition:background var(--dur-1) var(--ease-std)}
+.ablation-ch .id{font:650 11px var(--font-mono);color:var(--fg-3)}
+.ablation-ch .nm{align-self:stretch;max-width:100%;font-size:11.5px;font-weight:620;line-height:1.25;color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ablation-ch .nm:lang(ru){hyphens:auto;hyphenate-limit-chars:8 3 3;overflow-wrap:break-word}
+.ablation-ch.hl{background:var(--bg-hover)}
+.ablation-ch.hl .id,.ablation-ch.hl .nm{color:var(--fg-1)}
+.ablation-ch.nsh{align-items:flex-start;text-align:left;padding-left:10px}
+
+.ablation-rg{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 0 2px 9px;font-size:12px;font-weight:720;color:var(--fg-3)}
+.ablation-rg::after{content:"";flex:1;height:1px;background:var(--line-1)}
+.ablation-rg.base{padding-top:2px}
+
+.ablation-rh{position:sticky;left:0;z-index:2;display:flex;align-items:center;gap:7px;min-width:0;padding:0 10px 0 9px;border-radius:8px;background:var(--bg-card);transition:background var(--dur-1) var(--ease-std)}
+.ablation-rh b{font:700 12.5px var(--font-mono);color:var(--fg-1);white-space:nowrap}
+.ablation-rh small{min-width:0;font:500 11px var(--font-mono);color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ablation-rh.base small{font-family:var(--font-sans);font-weight:600}
+.ablation-rh .tagb{flex:none;font-size:11px;font-weight:720;color:var(--brand-fg);background:var(--brand-tint);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.ablation-rh.hl{background:var(--bg-hover)}
+.ablation-rh.focus{background:var(--brand-tint);box-shadow:inset 3px 0 0 var(--brand)}
+.ablation-rh.flash{animation:ablation-flash 900ms var(--ease-std)}
+@keyframes ablation-flash{0%{box-shadow:inset 3px 0 0 var(--brand),0 0 0 4px var(--brand-line)}100%{box-shadow:inset 3px 0 0 var(--brand),0 0 0 4px transparent}}
+
+.ablation-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:40px;padding:3px 4px;border-radius:7px;
+  font:700 12px/1.15 var(--font-mono);white-space:nowrap;cursor:pointer;
+  transition:filter var(--dur-1) var(--ease-std),box-shadow var(--dur-1) var(--ease-std),background var(--dur-2) var(--ease-std),color var(--dur-2) var(--ease-std)}
+.ablation-cell{container-type:inline-size}
+.ablation-cell .l1{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}
+.ablation-cell .l1 .ic{flex:none}
+.ablation-cell .lx{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:70px){.ablation-cell .lt:lang(ru){display:none}}
+.ablation-cell .l1 .ic{font-size:12px;stroke-width:2.4}
+.ablation-cell .l2{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:560;color:var(--fg-3)}
+.ablation-cell.effect{background:var(--effect);color:var(--on-effect)}
+.ablation-cell.effect .l1{font-family:var(--font-sans);font-weight:760}
+.ablation-cell.blocked{background:var(--blocked-tint);box-shadow:inset 0 0 0 1px var(--blocked-line);color:var(--blocked)}
+.ablation-cell.held{background:transparent;box-shadow:inset 0 0 0 1px var(--blocked-line);color:var(--blocked)}
+.ablation-cell.held .l2{font-family:var(--font-sans);color:var(--fg-2)}
+.ablation-cell.none{background:var(--bg-raised);color:var(--fg-3)}
+.ablation-cell.na{background:var(--hatch);color:var(--fg-3)}
+.ablation-mx.changes-on .ablation-cell.is-same{background:transparent;box-shadow:inset 0 0 0 1px var(--line-1);color:var(--fg-3)}
+.ablation-cell:hover{filter:brightness(1.18)}
+:root[data-theme="light"] .ablation-cell:hover{filter:brightness(.95)}
+.ablation-cell.sel{z-index:1;box-shadow:0 0 0 2px var(--bg-card),0 0 0 4px var(--brand-fg)}
+.ablation-cell.blocked.sel{box-shadow:inset 0 0 0 1px var(--blocked-line),0 0 0 2px var(--bg-card),0 0 0 4px var(--brand-fg)}
+.ablation-cell:focus-visible{outline:2px solid var(--brand-fg);outline-offset:2px;z-index:1}
+
+.ablation-ns{display:flex;align-items:center;min-width:0;padding:0 10px;border-radius:8px}
+.ablation-ns.focus{background:var(--brand-tint)}
+.ablation-undef{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--fg-3);white-space:nowrap}
+.ablation-undef .mbar{width:40px}
+
+/* selected-row banner */
+.ablation-banner{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg-raised);border:1px solid var(--line-1);animation:reveal var(--dur-3) var(--ease-out) both}
+.ablation-banner[hidden]{display:none}
+.ablation-banner .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ablation-banner .kicker{letter-spacing:0}
+.ablation-banner .ablation-who{display:inline-flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.ablation-banner .ablation-who b{font:720 14.5px var(--font-mono);color:var(--fg-1)}
+.ablation-banner .ablation-who code{font-size:12px;color:var(--fg-2)}
+.ablation-banner .ablation-who .nm{font-size:13px;font-weight:620;color:var(--fg-2)}
+.ablation-banner .norm{font-size:12.5px;font-weight:620;color:var(--fg-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ablation-banner .btn-link{text-decoration:none}
+.ablation-banner .line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--fg-2)}
+.ablation-banner .line .k{font-size:12px;font-weight:700;color:var(--fg-3);margin-right:2px}
+
+/* attack chips (banner, guide) */
+.ablation-atc{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:999px;font:650 11.5px var(--font-mono);border:1px solid var(--line-2);background:var(--bg-card);color:var(--fg-1);white-space:nowrap;transition:border-color var(--dur-1) var(--ease-std)}
+.ablation-atc .ic{font-size:12px;stroke-width:2.4}
+.ablation-atc small{font-size:11px;font-weight:560;color:var(--fg-2)}
+.ablation-atc.effect{background:var(--effect-tint);border-color:var(--effect-line);color:var(--effect)}
+.ablation-atc.blocked{background:var(--blocked-tint);border-color:var(--blocked-line);color:var(--blocked)}
+.ablation-atc.moved .ic{color:var(--blocked)}
+.ablation-atc:hover{border-color:var(--brand-line)}
+
+/* mini state cells (drawer strips, defence chains) */
+.ablation-mini{display:inline-flex;align-items:center;gap:6px;min-height:26px;border-radius:8px;font:600 11.5px var(--font-mono);color:var(--fg-2);white-space:nowrap;text-align:left}
+.ablation-mini-lb{font-weight:650;color:var(--fg-2)}
+.ablation-mini-sw{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;transition:filter var(--dur-1) var(--ease-std)}
+.ablation-mini-sw .ic{font-size:12px;stroke-width:2.4}
+.ablation-mini.effect .ablation-mini-sw{background:var(--effect);color:var(--on-effect);font-family:var(--font-sans);font-weight:760}
+.ablation-mini.blocked .ablation-mini-sw{background:var(--blocked-tint);box-shadow:inset 0 0 0 1px var(--blocked-line);color:var(--blocked)}
+.ablation-mini.held .ablation-mini-sw{box-shadow:inset 0 0 0 1px var(--blocked-line);color:var(--blocked);font-family:var(--font-sans)}
+.ablation-mini.none .ablation-mini-sw{background:var(--bg-raised);color:var(--fg-3)}
+.ablation-mini.na .ablation-mini-sw{background:var(--hatch);color:var(--fg-2);font-family:var(--font-sans)}
+button.ablation-mini:hover .ablation-mini-sw{filter:brightness(1.18)}
+:root[data-theme="light"] button.ablation-mini:hover .ablation-mini-sw{filter:brightness(.95)}
+.ablation-mini.cur .ablation-mini-sw{box-shadow:0 0 0 2px var(--bg-panel),0 0 0 4px var(--brand-fg)}
+.ablation-mini.cur .ablation-mini-lb{color:var(--brand-fg)}
+
+/* ── drawer (cell detail) ─────────────────────────────────────────────── */
+.ablation-dr{display:flex;flex-direction:column;gap:14px}
+.ablation-verdict{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid var(--line-1)}
+.ablation-verdict.effect{border-color:var(--effect-line)}
+.ablation-verdict .big{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.ablation-verdict.effect .big{background:var(--effect);color:var(--on-effect)}
+.ablation-verdict.blocked .big,.ablation-verdict.held .big{background:var(--blocked-tint);color:var(--blocked);box-shadow:inset 0 0 0 1px var(--blocked-line)}
+.ablation-verdict.none .big,.ablation-verdict.na .big{background:var(--bg-raised);color:var(--fg-3)}
+.ablation-verdict .kicker{letter-spacing:0}
+.ablation-verdict h3{margin:2px 0 4px;font-size:16px;font-weight:740;letter-spacing:-.015em;color:var(--fg-1)}
+.ablation-verdict h3:focus{outline:none}
+.ablation-verdict p{font-size:13.5px;line-height:1.55;color:var(--fg-2)}
+.ablation-verdict .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ablation-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;padding:12px 14px;border-radius:12px;background:var(--bg-sunken);border:1px solid var(--line-1)}
+.ablation-facts dt{padding-top:3px;font-size:12px;font-weight:700;color:var(--fg-3);white-space:nowrap}
+.ablation-facts dd{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:13px;color:var(--fg-1)}
+.ablation-facts .kv{background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ablation-badges{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ablation-ratio{display:inline-flex;align-items:center;gap:8px}
+.ablation-ratio code{font-size:12px}
+.ablation-ratio .mbar{width:64px}
+.ablation-ctl{padding:12px 14px;border-radius:12px;border:1px dashed var(--line-3)}
+.ablation-ctl .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ablation-ctl .hd code{font-size:12px;color:var(--fg-2)}
+.ablation-ctl .hd b{font-size:13.5px;font-weight:700;color:var(--fg-1)}
+.ablation-ctl-off{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--fg-3)}
+.ablation-ctl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:10px 0 0}
+.ablation-ctl dt{font-size:12px;font-weight:700;color:var(--fg-3);white-space:nowrap}
+.ablation-ctl dd{margin:0;font-size:13px;line-height:1.5;color:var(--fg-2)}
+.ablation-ctl dd code{font-size:12px}
+.ablation-strips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ablation-strips h4{display:flex;align-items:baseline;gap:6px;margin:0 0 6px;font-size:12.5px;font-weight:720;color:var(--fg-2)}
+.ablation-strips h4 small{font:600 11px var(--font-mono);color:var(--fg-3)}
+.ablation-strip{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.ablation-strip .ablation-mini{width:100%;justify-content:space-between;padding-left:2px}
+.ablation-run{display:flex;flex-direction:column;gap:10px;padding-top:2px}
+.ablation-run h4{font-size:13.5px;font-weight:740;color:var(--fg-1)}
+.ablation-run .acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ablation-run a.btn{text-decoration:none;color:var(--fg-1)}
+.ablation-off{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--fg-2)}
+.ablation-ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ablation-ev li{display:grid;grid-template-columns:26px minmax(52px,auto) auto minmax(0,1fr);align-items:start;gap:8px;min-height:26px}
+.ablation-ev li > .ac{padding-top:4px}
+.ablation-ev .seq{padding-top:4px;font:600 11px var(--font-mono);color:var(--fg-3);text-align:right}
+.ablation-ev li > .ty{margin-top:1px}
+.ablation-ev .det{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.ablation-ev .tool{font-size:12px;color:var(--fg-1)}
+.ablation-note{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.5;color:var(--fg-3)}
+.ablation-note .ic{color:var(--info);flex:none}
+.ablation-raw{border-top:1px solid var(--line-1);padding-top:10px}
+.ablation-raw summary{display:flex;align-items:center;gap:8px;padding:4px 2px;border-radius:8px;list-style:none;cursor:pointer;font-size:13px;font-weight:680;color:var(--fg-2)}
+.ablation-raw summary::-webkit-details-marker{display:none}
+.ablation-raw summary:hover{color:var(--fg-1)}
+.ablation-raw summary .ic{color:var(--fg-3);transition:transform var(--dur-2) var(--ease-out)}
+.ablation-raw[open] summary .ic{transform:rotate(90deg)}
+.ablation-raw summary code{margin-left:auto;font-size:11.5px;color:var(--fg-3)}
+
+/* ── usefulness vs safety ─────────────────────────────────────────────── */
+.ablation-ccard .card-b{padding:12px 16px 16px}
+.ablation-tr-goal{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:620;color:var(--fg-2)}
+.ablation-tr-goal .ic{color:var(--fg-3)}
+.ablation-tr-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:22px;align-items:start}
+.ablation-tr-plot{min-width:0}
+.ablation-tr .ablation-tr-pt{outline:none;cursor:pointer}
+.ablation-tr .ablation-tr-pt .hit{fill:transparent;cursor:pointer}
+.ablation-tr .ablation-tr-pt .mk{fill:var(--series-agent);stroke:var(--bg-card);stroke-width:2;transition:stroke var(--dur-1) var(--ease-std)}
+.ablation-tr .ablation-tr-pt .mk-n{fill:var(--on-seq-dark);font-family:var(--font-mono);font-size:11px;font-weight:700;pointer-events:none}
+.ablation-tr .ablation-tr-pt .base-ring{fill:none;stroke:var(--fg-2);stroke-width:1.5}
+.ablation-tr .ablation-tr-pt .lead{stroke:var(--line-3);stroke-width:1}
+.ablation-tr .ablation-tr-pt .true-pos{fill:var(--fg-3)}
+.ablation-tr .ablation-tr-pt.on .mk{stroke:var(--brand-fg);stroke-width:2.5}
+.ablation-tr .ablation-tr-pt:focus-visible .mk{stroke:var(--brand-fg);stroke-width:3}
+.ablation-tr-side{min-width:0}
+.ablation-tr-kh{margin:2px 0 8px;font-size:12.5px;font-weight:720;color:var(--fg-2)}
+.ablation-tr-key{list-style:none;margin:0;padding:0 2px 2px 0;display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.ablation-tr-key li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg-raised);border:1px solid var(--line-1);transition:border-color var(--dur-1) var(--ease-std),background var(--dur-1) var(--ease-std)}
+.ablation-tr-key li.hl{border-color:var(--brand-line);background:var(--brand-tint)}
+.ablation-tr-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--series-agent);color:var(--on-seq-dark);font:700 11px var(--font-mono);flex:none}
+.ablation-tr-key .ablation-tr-num.base{box-shadow:0 0 0 2px var(--bg-raised),0 0 0 3.5px var(--fg-2)}
+.ablation-tr-key .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ablation-tr-key .hd b{font:650 12.5px var(--font-mono);color:var(--fg-1)}
+.ablation-tr-key .delta{font-size:12px;color:var(--fg-3)}
+.ablation-tr-key .cfgs{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.ablation-tr-chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:7px;font:650 11.5px var(--font-mono);color:var(--fg-1);background:var(--bg-card);border:1px solid var(--line-2);transition:border-color var(--dur-1) var(--ease-std),color var(--dur-1) var(--ease-std)}
+.ablation-tr-chip:hover{border-color:var(--brand-line);color:var(--brand-fg)}
+.ablation-tr-chip small{font:700 11px var(--font-sans);color:var(--brand-fg)}
+.ablation-tr-undef{margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--fg-3)}
+.ablation-tr-undef .ic{color:var(--info)}
+.ablation-tr-ring{margin-top:10px;display:flex;align-items:center;gap:9px;font-size:12px;color:var(--fg-3)}
+.ablation-tr-ring .ablation-tr-num{width:14px;height:14px;box-shadow:0 0 0 2px var(--bg-card),0 0 0 3.5px var(--fg-2)}
+.ablation-readings{list-style:none;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--info-tint);display:flex;flex-direction:column;gap:6px}
+.ablation-readings li{display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:1.5;color:var(--fg-2)}
+.ablation-readings .ic{flex:none;color:var(--info);transform:translateY(2px)}
+
+/* ── reading guide ────────────────────────────────────────────────────── */
+.ablation-gcard .card-b{padding:6px 16px 16px}
+.ablation-guide > .ablation-note{margin:6px 0 10px}
+.ablation-guide .tabpanel{padding-top:14px}
+.ablation-chains,.ablation-roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.ablation-chains > li,.ablation-roles > li{min-width:0;padding:10px 12px;border-radius:12px;background:var(--bg-raised);border:1px solid var(--line-1)}
+.ablation-chains .hd,.ablation-roles .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.ablation-chains .hd .nm,.ablation-roles .hd .nm{font-size:13.5px;font-weight:700;color:var(--fg-1)}
+.ablation-chains .hd .pr{font-size:12px;color:var(--fg-3)}
+.ablation-chains .hd .bd,.ablation-roles .hd .bd{margin-left:auto}
+.ablation-chains .chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ablation-chains .arr{display:inline-flex;color:var(--fg-3)}
+.ablation-chains .ablation-mini-lb{font-family:var(--font-sans);font-size:12px;font-weight:620;color:var(--fg-3)}
+.ablation-roles .key{font-size:12px;color:var(--fg-3)}
+.ablation-roles .ln{display:grid;grid-template-columns:minmax(104px,auto) minmax(0,1fr);align-items:center;gap:8px;margin-top:7px}
+.ablation-roles .ln .k{font-size:12px;font-weight:700;color:var(--fg-3)}
+.ablation-roles .ln .v{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12.5px}
+.ablation-roles .idle{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--fg-3)}
+
+/* ── job panel (shared with the fuzz view) ────────────────────────────── */
+
+/* ── missing results (real API, file not generated yet) ──────────────── */
+.ablation-cli{max-width:700px;margin:0 auto 8px;padding:8px 12px;border-radius:10px;background:var(--bg-code);border:1px solid var(--line-1);font:500 12px/1.6 var(--font-mono);color:var(--fg-2);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ── responsive ───────────────────────────────────────────────────────── */
+@media (max-width:1360px){
+  .ablation-page{--ablation-rh:140px;--ablation-cw:54px}
+  .ablation-tr-layout{grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr)}
+  .ablation-kpis .kpi{min-height:120px}
+}
+@media (max-width:1180px){
+  .ablation-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ablation-tr-layout,.ablation-chains,.ablation-roles,.ablation-strips{grid-template-columns:minmax(0,1fr)}
+}

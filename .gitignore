@@ -1,0 +1,10 @@
+# local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.DS_Store
+
+# runtime state: sandboxes, traces and the signing key (var/keys.json), created on first run
+var/

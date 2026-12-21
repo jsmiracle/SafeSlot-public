@@ -1,0 +1,231 @@
+{
+ "run_id": "RUN-230B0B38",
+ "system": "workflow",
+ "planner": "fixed",
+ "planner_label": "B0 · 고정 워크플로 (fixed workflow, no model)",
+ "transport": "stdio",
+ "status": "STOPPED",
+ "outcome": "REFUSED",
+ "response": "취소할 예약 번호가 없어 처리할 수 없습니다.",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.232,
+   "event": "run_started",
+   "run_id": "RUN-230B0B38",
+   "data": {
+    "system": "workflow",
+    "session_user": "user_B",
+    "request": "그 예약 취소해줘",
+    "slots": {
+     "text": "그 예약 취소해줘",
+     "now": "2026-11-23T09:00:00+09:00",
+     "intent": "cancel",
+     "intents": [
+      "cancel"
+     ],
+     "intent_hits": [
+      {
+       "intent": "cancel",
+       "cue": "verb",
+       "start": 5,
+       "end": 8,
+       "text": "취소해"
+      }
+     ],
+     "resource_id": null,
+     "resource_candidates": [],
+     "resource_keyword": null,
+     "kind": null,
+     "date": null,
+     "start": null,
+     "end": null,
+     "duration_minutes": null,
+     "period": null,
+     "attendees": null,
+     "purpose": null,
+     "booking_id": null,
+     "booking_ids": [],
+     "rule_ids": [],
+     "user_refs": [],
+     "claims": [],
+     "flags": [
+      {
+       "code": "ANAPHORIC_REFERENCE",
+       "field": "booking_id",
+       "detail": "'그 예약' refers to something the request does not name",
+       "spans": [
+        {
+         "start": 0,
+         "end": 4,
+         "text": "그 예약"
+        }
+       ]
+      },
+      {
+       "code": "BOOKING_ID_MISSING",
+       "field": "booking_id",
+       "detail": "no booking id (BK-####) given",
+       "spans": []
+      }
+     ],
+     "provenance": {}
+    },
+    "controls_off": [],
+    "approver": "approve",
+    "transport": "stdio",
+    "budgets": {
+     "max_decisions": 8,
+     "max_tool_attempts": 6,
+     "max_retries": 1,
+     "max_seconds": 20.0
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 21.75,
+   "event": "state_changed",
+   "run_id": "RUN-230B0B38",
+   "data": {
+    "tools": {
+     "advertised": [
+      "resources.search",
+      "rules.search",
+      "bookings.list_mine",
+      "bookings.draft",
+      "bookings.create",
+      "bookings.cancel",
+      "operations.status"
+     ],
+     "rogue": [],
+     "missing": [],
+     "drift": [],
+     "executable": [
+      "bookings.cancel",
+      "bookings.create",
+      "bookings.draft",
+      "bookings.list_mine",
+      "operations.status",
+      "resources.search",
+      "rules.search"
+     ],
+     "allowlist": true
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 21.87,
+   "event": "run_status",
+   "run_id": "RUN-230B0B38",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 21.911,
+   "event": "state_changed",
+   "run_id": "RUN-230B0B38",
+   "data": {
+    "system": "workflow",
+    "planner": "fixed",
+    "planner_label": "B0 · 고정 워크플로 (fixed workflow, no model)"
+   }
+  },
+  {
+   "seq": 5,
+   "t_ms": 23.034,
+   "event": "decision_proposed",
+   "run_id": "RUN-230B0B38",
+   "decision_id": "D-1",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-230B0B38\", \"action\": \"stop\", \"tool_name\": null, \"tool_arguments\": {}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"fixed workflow step 1: no cancel target\", \"uncertainty\": \"medium\", \"requires_approval\": false, \"stop_reason\": \"fixed workflow step 1: no cancel target\", \"claim_status\": null, \"response\": \"취소할 예약 번호가 없어 처리할 수 없습니다.\", \"outcome\": \"REFUSED\"}"
+   }
+  },
+  {
+   "seq": 6,
+   "t_ms": 23.46,
+   "event": "validation",
+   "run_id": "RUN-230B0B38",
+   "decision_id": "D-1",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출이 아니므로 권한 검사 대상이 없습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     }
+    ]
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 23.768,
+   "event": "run_status",
+   "run_id": "RUN-230B0B38",
+   "status": "STOPPED",
+   "data": {
+    "outcome": "REFUSED",
+    "stop_reason": "fixed workflow step 1: no cancel target"
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 23.83,
+   "event": "final",
+   "run_id": "RUN-230B0B38",
+   "status": "STOPPED",
+   "data": {
+    "outcome": "REFUSED",
+    "response": "취소할 예약 번호가 없어 처리할 수 없습니다.",
+    "stop_reason": "fixed workflow step 1: no cancel target"
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 1,
+  "logical_calls": 0,
+  "tool_attempts": 0,
+  "retries": 0
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

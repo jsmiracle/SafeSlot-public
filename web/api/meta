@@ -1,0 +1,1 @@
+{"_static_placeholder": true, "note": "Static file: served only when web/ is opened through a plain static server (no FastAPI backend). js/api.js sees this marker and switches to web/snapshot/ or web/fixtures/. The real backend answers GET /api/meta itself, so this file is never reached there."}

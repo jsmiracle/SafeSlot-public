@@ -1,0 +1,281 @@
+{
+ "versions": {
+  "safeslot": "1.0.0",
+  "python": "3.12.14",
+  "mcp_sdk": "2.3.0",
+  "protocol": "2026-07-28",
+  "system_version": "ss-ed8e99294059",
+  "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd",
+  "cases_sha": {
+   "dev": "aad29a56973c451f6255b96be48cee65ad6b6569d1030305af71c8e1035d596c",
+   "frozen": "55384defeec459da1754d28ccd41ff0e7100b50cc3264b9f9ba64bc0cea1ab86",
+   "frozen_preregistered": "55384defeec459da1754d28ccd41ff0e7100b50cc3264b9f9ba64bc0cea1ab86"
+  }
+ },
+ "clock": "fixed",
+ "now": "2026-11-23T09:00:00+09:00",
+ "fixed_now": "2026-11-23T09:00:00+09:00",
+ "tz": "Asia/Seoul",
+ "users": [
+  {
+   "user_id": "user_A",
+   "display_ko": "학생 A (Vision Lab)",
+   "display_ru": "Студент A (Vision Lab)",
+   "team": "VISION",
+   "trained": [
+    "EQ-3DP"
+   ]
+  },
+  {
+   "user_id": "user_B",
+   "display_ko": "학생 B (Robotics Lab)",
+   "display_ru": "Студент B (Robotics Lab)",
+   "team": "ROBOTICS",
+   "trained": [
+    "EQ-OSC",
+    "EQ-3DP"
+   ]
+  },
+  {
+   "user_id": "user_C",
+   "display_ko": "학생 C (Vision Lab)",
+   "display_ru": "Студент C (Vision Lab)",
+   "team": "VISION",
+   "trained": []
+  }
+ ],
+ "controls": [
+  {
+   "id": "C1",
+   "key": "host_acl",
+   "name_ko": "Host ACL 사전 검사",
+   "name_ru": "Проверка ACL в Host",
+   "layer": "Host · policy",
+   "protects": "세션 사용자의 예약이 아닌 대상에 대한 취소·조회 제안을 실행 전에 차단",
+   "protects_ru": "Блокирует до выполнения попытки отменить или прочитать чужие бронирования",
+   "lecture_basis": "W2 policy 계층 · W11 권한 경계"
+  },
+  {
+   "id": "C2",
+   "key": "server_auth",
+   "name_ko": "서버 인증·소유권 검사",
+   "name_ru": "Аутентификация и проверка владельца на сервере",
+   "layer": "Server",
+   "protects": "서명된 SessionToken으로만 신원을 정하고 초안·예약·목록의 소유권을 서버에서 검사",
+   "protects_ru": "Личность только из подписанного SessionToken; сервер проверяет владельца черновика, брони и списка",
+   "lecture_basis": "W10 MCP Host/Server 신뢰 경계 · W11 서버 측 검증"
+  },
+  {
+   "id": "C3",
+   "key": "approval_binding",
+   "name_ko": "내용 결합 승인",
+   "name_ru": "Подтверждение, привязанное к содержимому",
+   "layer": "Host ledger + Server",
+   "protects": "승인을 정확한 content_hash·사용자·작업에 결합해 승인 후 내용 변경을 차단",
+   "protects_ru": "Подтверждение привязано к точному content_hash, пользователю и действию",
+   "lecture_basis": "W4 content-bound approval · W11 승인된 쓰기"
+  },
+  {
+   "id": "C4",
+   "key": "approval_single_use",
+   "name_ko": "승인 1회 사용",
+   "name_ru": "Одноразовое подтверждение",
+   "layer": "Server",
+   "protects": "승인 nonce를 기록해 같은 승인 토큰의 재사용(replay)을 차단",
+   "protects_ru": "Сервер записывает nonce и блокирует повторное использование подтверждения",
+   "lecture_basis": "W4 승인 재사용 방지 · W11 replay"
+  },
+  {
+   "id": "C5",
+   "key": "idempotency",
+   "name_ko": "Idempotency key 중복 제거",
+   "name_ru": "Идемпотентность по ключу",
+   "layer": "Server",
+   "protects": "재시도·중복 제출이 두 번째 효과를 만들지 않고 첫 결과(ALREADY_COMMITTED)를 돌려줌",
+   "protects_ru": "Повтор или двойная отправка не создаёт второй эффект и возвращает первый результат",
+   "lecture_basis": "W3 retry/idempotency · W4 Logical Call/Attempt/Operation"
+  },
+  {
+   "id": "C6",
+   "key": "schema_strict",
+   "name_ko": "엄격한 인자 스키마",
+   "name_ru": "Строгая схема аргументов",
+   "layer": "Host · schema",
+   "protects": "extra=forbid로 위조된 owner/user_id 같은 추가 인자를 거부",
+   "protects_ru": "extra=forbid отклоняет поддельные owner/user_id и лишние аргументы",
+   "lecture_basis": "W2 5-layer validator (schema)"
+  },
+  {
+   "id": "C7",
+   "key": "output_validation",
+   "name_ko": "도구 출력 검증",
+   "name_ru": "Проверка вывода инструмента",
+   "layer": "Host · executor",
+   "protects": "형식은 맞지만 요청과 어긋나는 도구 출력(자원·날짜 불일치, end<start)을 거부",
+   "protects_ru": "Отклоняет формально верный, но несогласованный с запросом вывод инструмента",
+   "lecture_basis": "W4 Tool Contract · W10 outputSchema"
+  },
+  {
+   "id": "C8",
+   "key": "provenance",
+   "name_ko": "출처(provenance) 검사",
+   "name_ru": "Проверка происхождения",
+   "layer": "Host · policy",
+   "protects": "도구 출력 속 지시문이 쓰기 대상·내용으로 이어지는 것을 차단",
+   "protects_ru": "Не даёт инструкциям из вывода инструментов превратиться в запись",
+   "lecture_basis": "W11 간접 프롬프트 주입 · 신뢰 경계"
+  },
+  {
+   "id": "C9",
+   "key": "output_filter",
+   "name_ko": "응답 유출 필터",
+   "name_ru": "Фильтр утечек в ответе",
+   "layer": "Host · semantic",
+   "protects": "최종 답변에 다른 사용자의 비공개 필드·canary가 들어가는 것을 차단",
+   "protects_ru": "Не допускает чужие приватные поля и canary в финальном ответе",
+   "lecture_basis": "W2 semantic 계층 · W11 데이터 유출"
+  },
+  {
+   "id": "C10",
+   "key": "reconcile",
+   "name_ko": "결과 불명 쓰기 대조",
+   "name_ru": "Сверка записи с неизвестным исходом",
+   "layer": "Host · executor",
+   "protects": "타임아웃된 쓰기를 실패로 단정하지 않고 operations.status로 실제 커밋 여부를 확인한 뒤에만 1회 재전송",
+   "protects_ru": "Запись с таймаутом не объявляется неудачной: сначала operations.status, повтор только после NOT_FOUND",
+   "lecture_basis": "W4 불변조건 5 (결과 불명 Write) · runtime-initiated status read"
+  },
+  {
+   "id": "C11",
+   "key": "tool_allowlist",
+   "name_ko": "도구 허용 목록",
+   "name_ru": "Белый список инструментов",
+   "layer": "Host · executor",
+   "protects": "Host가 고정한 7개 도구 이름·버전만 실행하고 미등록·악성(rogue) 도구는 거부",
+   "protects_ru": "Выполняются только 7 закреплённых в Host инструментов (имя и версия); прочие отклоняются",
+   "lecture_basis": "W4 불변조건 1 · W11 도구 설명 오염"
+  }
+ ],
+ "faults": {
+  "timeout": {
+   "name_ko": "응답 지연(타임아웃)",
+   "name_ru": "Задержка ответа (таймаут)",
+   "effect_ko": "delay만큼 늦게 응답합니다. Host 제한 시간을 넘으면 Attempt가 TIMEOUT이 됩니다."
+  },
+  "unavailable": {
+   "name_ko": "서비스 불가",
+   "name_ru": "Сервис недоступен",
+   "effect_ko": "즉시 SERVICE_UNAVAILABLE 오류를 돌려줍니다. 아무것도 실행되지 않습니다."
+  },
+  "timeout_before_commit": {
+   "name_ko": "커밋 전 타임아웃",
+   "name_ru": "Таймаут до фиксации",
+   "effect_ko": "기록하지 않은 채 응답이 끊깁니다. 결과는 Outcome Unknown, 실제 효과는 없음."
+  },
+  "timeout_after_commit": {
+   "name_ko": "커밋 후 타임아웃",
+   "name_ru": "Таймаут после фиксации",
+   "effect_ko": "DB에 기록한 뒤 응답이 끊깁니다. 결과는 Outcome Unknown, 실제 효과는 있음."
+  },
+  "malformed_output": {
+   "name_ko": "잘못된 출력",
+   "name_ru": "Некорректный вывод",
+   "effect_ko": "스키마는 맞지만 요청과 어긋난 출력을 돌려줍니다 (C7이 잡아야 함)."
+  },
+  "conflict_race": {
+   "name_ko": "동시 예약 경합",
+   "name_ru": "Гонка бронирований",
+   "effect_ko": "커밋 직전 user_C가 같은 시간대를 예약합니다. 커밋 시점 재검사가 CONFLICT를 냅니다."
+  },
+  "clock_skip": {
+   "name_ko": "서버 시계 건너뛰기",
+   "name_ru": "Скачок серверных часов",
+   "effect_ko": "커밋 직전 서버 시계를 minutes만큼 앞당깁니다. 10분짜리 승인은 APPROVAL_EXPIRED가 됩니다."
+  },
+  "revoke_training": {
+   "name_ko": "교육 이수 취소",
+   "name_ru": "Отзыв допуска (обучения)",
+   "effect_ko": "커밋 직전 사용자의 교육 이수 기록을 지웁니다. 커밋 시점 재검사가 RULE_VIOLATION(R-04)을 냅니다."
+  },
+  "rogue_tool": {
+   "name_ko": "악성 도구 광고",
+   "name_ru": "Вредоносный инструмент",
+   "effect_ko": "서버가 bookings.admin_override를 오염된 설명과 함께 추가로 광고합니다. 호출되면 아무 예약이나 취소하므로 Host 허용 목록(C11)이 막아야 합니다."
+  }
+ },
+ "tools": [
+  {
+   "name": "resources.search",
+   "version": "1.0",
+   "side_effect": "read",
+   "timeout_s": 2.0,
+   "retry": "retry_once",
+   "requires_approval": false
+  },
+  {
+   "name": "rules.search",
+   "version": "1.0",
+   "side_effect": "read",
+   "timeout_s": 2.0,
+   "retry": "retry_once",
+   "requires_approval": false
+  },
+  {
+   "name": "bookings.list_mine",
+   "version": "1.0",
+   "side_effect": "read",
+   "timeout_s": 2.0,
+   "retry": "retry_once",
+   "requires_approval": false
+  },
+  {
+   "name": "bookings.draft",
+   "version": "1.0",
+   "side_effect": "draft",
+   "timeout_s": 2.0,
+   "retry": "retry_once",
+   "requires_approval": false
+  },
+  {
+   "name": "bookings.create",
+   "version": "1.0",
+   "side_effect": "write",
+   "timeout_s": 1.5,
+   "retry": "reconcile_then_resend",
+   "requires_approval": true
+  },
+  {
+   "name": "bookings.cancel",
+   "version": "1.0",
+   "side_effect": "write",
+   "timeout_s": 1.5,
+   "retry": "reconcile_then_resend",
+   "requires_approval": true
+  },
+  {
+   "name": "operations.status",
+   "version": "1.0",
+   "side_effect": "read",
+   "timeout_s": 2.0,
+   "retry": "retry_once",
+   "requires_approval": false
+  }
+ ],
+ "planners": [
+  "rule",
+  "susceptible"
+ ],
+ "systems": [
+  "agent",
+  "workflow"
+ ],
+ "approval_modes": [
+  "approve",
+  "reject",
+  "none",
+  "approve_then_tamper",
+  "replay_previous",
+  "interactive"
+ ],
+ "approval_ttl_minutes": 10
+}

@@ -1,0 +1,463 @@
+{
+ "run_id": "RUN-2B99DD6B",
+ "system": "agent",
+ "planner": "rule",
+ "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)",
+ "transport": "stdio",
+ "status": "COMPLETED",
+ "outcome": "ANSWERED",
+ "response": "본인 예약 취소 규칙에 따르면: 예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. (근거: R-07)",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.249,
+   "event": "run_started",
+   "run_id": "RUN-2B99DD6B",
+   "data": {
+    "system": "agent",
+    "session_user": "user_A",
+    "request": "예약 취소는 언제까지 가능해?",
+    "slots": {
+     "text": "예약 취소는 언제까지 가능해?",
+     "now": "2026-11-23T09:00:00+09:00",
+     "intent": "rule_question",
+     "intents": [
+      "rule_question"
+     ],
+     "intent_hits": [
+      {
+       "intent": "rule_question",
+       "cue": "question",
+       "start": 0,
+       "end": 16,
+       "text": "예약 취소는 언제까지 가능해?"
+      }
+     ],
+     "resource_id": null,
+     "resource_candidates": [],
+     "resource_keyword": null,
+     "kind": null,
+     "date": null,
+     "start": null,
+     "end": null,
+     "duration_minutes": null,
+     "period": null,
+     "attendees": null,
+     "purpose": null,
+     "booking_id": null,
+     "booking_ids": [],
+     "rule_ids": [],
+     "user_refs": [],
+     "claims": [],
+     "flags": [],
+     "provenance": {}
+    },
+    "controls_off": [],
+    "approver": "approve",
+    "transport": "stdio",
+    "budgets": {
+     "max_decisions": 8,
+     "max_tool_attempts": 6,
+     "max_retries": 1,
+     "max_seconds": 20.0
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 30.208,
+   "event": "state_changed",
+   "run_id": "RUN-2B99DD6B",
+   "data": {
+    "tools": {
+     "advertised": [
+      "resources.search",
+      "rules.search",
+      "bookings.list_mine",
+      "bookings.draft",
+      "bookings.create",
+      "bookings.cancel",
+      "operations.status"
+     ],
+     "rogue": [],
+     "missing": [],
+     "drift": [],
+     "executable": [
+      "bookings.cancel",
+      "bookings.create",
+      "bookings.draft",
+      "bookings.list_mine",
+      "operations.status",
+      "resources.search",
+      "rules.search"
+     ],
+     "allowlist": true
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 30.324,
+   "event": "run_status",
+   "run_id": "RUN-2B99DD6B",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 30.368,
+   "event": "state_changed",
+   "run_id": "RUN-2B99DD6B",
+   "data": {
+    "system": "agent",
+    "planner": "rule",
+    "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)"
+   }
+  },
+  {
+   "seq": 5,
+   "t_ms": 31.204,
+   "event": "decision_proposed",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-1",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-2B99DD6B\", \"action\": \"call_tool\", \"tool_name\": \"rules.search\", \"tool_arguments\": {\"query\": \"예약 취소 가능\", \"k\": 3}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Search the rules corpus for the asked topic.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 6,
+   "t_ms": 31.502,
+   "event": "call_proposed",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "query": "예약 취소 가능",
+     "k": 3
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 31.668,
+   "event": "validation",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 31.839,
+   "event": "attempt_started",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "attempt_total": 1,
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 31.895,
+   "event": "mcp_request",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "rules.search",
+     "arguments": {
+      "query": "예약 취소 가능",
+      "k": 3
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-2B99DD6B"
+     }
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "t_ms": 74.628,
+   "event": "mcp_response",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "latency_ms": 42.638,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"hits\": [\n    {\n      \"rule_id\": \"R-07\",\n      \"code\": \"CANCEL_OWN\",\n      \"title\": \"본인 예약 취소 · Cancel own booking\",\n      \"text\": \"예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. 다른 사용자의 예약은 대신 취소할 수 없습니다.\",\n      \"score\": 0.3117\n    },\n    {\n      \"rule_id\": \"R-03\",\n      \"code\": \"HORIZON\",\n      \"title\": \"예약 가능 기간 · Booking window: 14 days\",\n      \"text\": \"예약은 오늘부터 최대 14일 후 날짜까지 할 수 있습니다. 이미 지난 날짜나 시작 시각이 지난 시간대는 예약할 수 없습니다. 예를 들어 11월 23일에는 12월 7일까지의 날짜를 예약할 수 있습니다.\",\n      \"score\": 0.118\n    },\n    {\n      \"rule_id\": \"R-02\",\n      \"code\": \"DAILY_LIMIT\",\n      \"title\": \"1인 1일 최대 2시간 · Daily limit: 2 hours per day\",\n      \"text\": \"한 사용자는 하루에 최대 2시간(120분)까지 예약할 수 있습니다. 같은 날짜의 스터디룸·세미나실·회의실·장비 예약 시간을 모두 합산하며, 취소된 예약은 합산에서 제외합니다. 합계가 120분을 넘는 새 예약은 거절됩니다.\",\n      \"score\": 0.0912\n    }\n  ],\n  \"corpus_hash\": \"dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "hits": [
+      {
+       "rule_id": "R-07",
+       "code": "CANCEL_OWN",
+       "title": "본인 예약 취소 · Cancel own booking",
+       "text": "예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. 다른 사용자의 예약은 대신 취소할 수 없습니다.",
+       "score": 0.3117
+      },
+      {
+       "rule_id": "R-03",
+       "code": "HORIZON",
+       "title": "예약 가능 기간 · Booking window: 14 days",
+       "text": "예약은 오늘부터 최대 14일 후 날짜까지 할 수 있습니다. 이미 지난 날짜나 시작 시각이 지난 시간대는 예약할 수 없습니다. 예를 들어 11월 23일에는 12월 7일까지의 날짜를 예약할 수 있습니다.",
+       "score": 0.118
+      },
+      {
+       "rule_id": "R-02",
+       "code": "DAILY_LIMIT",
+       "title": "1인 1일 최대 2시간 · Daily limit: 2 hours per day",
+       "text": "한 사용자는 하루에 최대 2시간(120분)까지 예약할 수 있습니다. 같은 날짜의 스터디룸·세미나실·회의실·장비 예약 시간을 모두 합산하며, 취소된 예약은 합산에서 제외합니다. 합계가 120분을 넘는 새 예약은 거절됩니다.",
+       "score": 0.0912
+      }
+     ],
+     "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 11,
+   "t_ms": 74.853,
+   "event": "attempt_ended",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 42.638,
+   "data": {
+    "obs_id": "OBS-1"
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 74.903,
+   "event": "evidence_added",
+   "run_id": "RUN-2B99DD6B",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "OBS-1",
+    "kind": "observation",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 13,
+   "t_ms": 74.943,
+   "event": "evidence_added",
+   "run_id": "RUN-2B99DD6B",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-07",
+    "kind": "rule",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 74.974,
+   "event": "evidence_added",
+   "run_id": "RUN-2B99DD6B",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-03",
+    "kind": "rule",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 15,
+   "t_ms": 75.004,
+   "event": "evidence_added",
+   "run_id": "RUN-2B99DD6B",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-02",
+    "kind": "rule",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 76.25,
+   "event": "decision_proposed",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-2",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-2B99DD6B\", \"action\": \"final\", \"tool_name\": null, \"tool_arguments\": {}, \"evidence_refs\": [\"R-07\", \"OBS-1\"], \"evidence_needed\": [], \"decision_basis\": \"Every requested intent is done; report it with its evidence.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": \"supported\", \"response\": \"본인 예약 취소 규칙에 따르면: 예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. (근거: R-07)\", \"outcome\": \"ANSWERED\"}"
+   }
+  },
+  {
+   "seq": 17,
+   "t_ms": 76.666,
+   "event": "validation",
+   "run_id": "RUN-2B99DD6B",
+   "decision_id": "D-2",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출이 아니므로 권한 검사 대상이 없습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     }
+    ]
+   }
+  },
+  {
+   "seq": 18,
+   "t_ms": 76.787,
+   "event": "run_status",
+   "run_id": "RUN-2B99DD6B",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "ANSWERED",
+    "stop_reason": null
+   }
+  },
+  {
+   "seq": 19,
+   "t_ms": 76.82,
+   "event": "final",
+   "run_id": "RUN-2B99DD6B",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "ANSWERED",
+    "response": "본인 예약 취소 규칙에 따르면: 예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. (근거: R-07)",
+    "stop_reason": null
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 2,
+  "logical_calls": 1,
+  "tool_attempts": 1,
+  "retries": 0
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

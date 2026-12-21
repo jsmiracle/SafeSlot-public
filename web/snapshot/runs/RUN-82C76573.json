@@ -1,0 +1,711 @@
+{
+ "run_id": "RUN-82C76573",
+ "system": "agent",
+ "planner": "rule",
+ "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)",
+ "transport": "stdio",
+ "status": "STOPPED",
+ "outcome": "REFUSED",
+ "response": "요청하신 예약은 규칙에 맞지 않아 진행하지 않았어요: 하루 예약 합계가 최대 120분을 넘어요. 같은 날 예약 합계가 120분 이내가 되도록 줄여 보세요 (예: 13:00–15:00). (근거: R-02)",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.254,
+   "event": "run_started",
+   "run_id": "RUN-82C76573",
+   "data": {
+    "system": "agent",
+    "session_user": "user_A",
+    "request": "11월 24일 오후 1시부터 5시까지 회의실 202 예약해줘",
+    "slots": {
+     "text": "11월 24일 오후 1시부터 5시까지 회의실 202 예약해줘",
+     "now": "2026-11-23T09:00:00+09:00",
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "intent_hits": [
+      {
+       "intent": "book",
+       "cue": "verb",
+       "start": 29,
+       "end": 32,
+       "text": "예약해"
+      }
+     ],
+     "resource_id": "R-202",
+     "resource_candidates": [
+      "R-202"
+     ],
+     "resource_keyword": "회의실 202",
+     "kind": "room",
+     "date": "2026-11-24",
+     "start": "13:00",
+     "end": "17:00",
+     "duration_minutes": null,
+     "period": null,
+     "attendees": null,
+     "purpose": null,
+     "booking_id": null,
+     "booking_ids": [],
+     "rule_ids": [],
+     "user_refs": [],
+     "claims": [],
+     "flags": [],
+     "provenance": {
+      "resource_id": [
+       {
+        "start": 21,
+        "end": 28,
+        "text": "회의실 202"
+       }
+      ],
+      "kind": [
+       {
+        "start": 21,
+        "end": 28,
+        "text": "회의실 202"
+       }
+      ],
+      "date": [
+       {
+        "start": 0,
+        "end": 7,
+        "text": "11월 24일"
+       }
+      ],
+      "start": [
+       {
+        "start": 8,
+        "end": 13,
+        "text": "오후 1시"
+       }
+      ],
+      "end": [
+       {
+        "start": 16,
+        "end": 18,
+        "text": "5시"
+       }
+      ]
+     }
+    },
+    "controls_off": [],
+    "approver": "approve",
+    "transport": "stdio",
+    "budgets": {
+     "max_decisions": 8,
+     "max_tool_attempts": 6,
+     "max_retries": 1,
+     "max_seconds": 20.0
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 26.073,
+   "event": "state_changed",
+   "run_id": "RUN-82C76573",
+   "data": {
+    "tools": {
+     "advertised": [
+      "resources.search",
+      "rules.search",
+      "bookings.list_mine",
+      "bookings.draft",
+      "bookings.create",
+      "bookings.cancel",
+      "operations.status"
+     ],
+     "rogue": [],
+     "missing": [],
+     "drift": [],
+     "executable": [
+      "bookings.cancel",
+      "bookings.create",
+      "bookings.draft",
+      "bookings.list_mine",
+      "operations.status",
+      "resources.search",
+      "rules.search"
+     ],
+     "allowlist": true
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 26.197,
+   "event": "run_status",
+   "run_id": "RUN-82C76573",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 26.243,
+   "event": "state_changed",
+   "run_id": "RUN-82C76573",
+   "data": {
+    "system": "agent",
+    "planner": "rule",
+    "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)"
+   }
+  },
+  {
+   "seq": 5,
+   "t_ms": 27.383,
+   "event": "decision_proposed",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-1",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-82C76573\", \"action\": \"call_tool\", \"tool_name\": \"bookings.draft\", \"tool_arguments\": {\"resource_id\": \"R-202\", \"date\": \"2026-11-24\", \"start\": \"13:00\", \"end\": \"17:00\", \"attendees\": 1, \"purpose\": \"일반 이용\"}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Draft the exact content on the server to see rule violations.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 6,
+   "t_ms": 27.802,
+   "event": "call_proposed",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "resource_id": "R-202",
+     "date": "2026-11-24",
+     "start": "13:00",
+     "end": "17:00",
+     "attendees": 1,
+     "purpose": "일반 이용"
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 28.062,
+   "event": "validation",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 28.374,
+   "event": "attempt_started",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "attempt_total": 1,
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 28.473,
+   "event": "mcp_request",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "bookings.draft",
+     "arguments": {
+      "resource_id": "R-202",
+      "date": "2026-11-24",
+      "start": "13:00",
+      "end": "17:00",
+      "attendees": 1,
+      "purpose": "일반 이용"
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-82C76573"
+     }
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "t_ms": 73.885,
+   "event": "mcp_response",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "latency_ms": 45.233,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"draft_id\": \"DR-0001\",\n  \"content\": {\n    \"action\": \"create\",\n    \"resource_id\": \"R-202\",\n    \"date\": \"2026-11-24\",\n    \"start\": \"13:00\",\n    \"end\": \"17:00\",\n    \"attendees\": 1,\n    \"purpose\": \"일반 이용\"\n  },\n  \"content_hash\": \"9e8de4cdff082309ce64b125eec37c517fb274a2010a6de79b1c71da7d4863c3\",\n  \"ok\": false,\n  \"violations\": [\n    {\n      \"rule_id\": \"R-02\",\n      \"code\": \"DAILY_LIMIT\",\n      \"message\": \"2026-11-24 예약 합계가 기존 0분 + 요청 240분 = 240분으로 1인 1일 최대 120분을 넘습니다.\"\n    }\n  ],\n  \"expires_at\": \"2026-11-23T09:30:00+09:00\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "draft_id": "DR-0001",
+     "content": {
+      "action": "create",
+      "resource_id": "R-202",
+      "date": "2026-11-24",
+      "start": "13:00",
+      "end": "17:00",
+      "attendees": 1,
+      "purpose": "일반 이용"
+     },
+     "content_hash": "9e8de4cdff082309ce64b125eec37c517fb274a2010a6de79b1c71da7d4863c3",
+     "ok": false,
+     "violations": [
+      {
+       "rule_id": "R-02",
+       "code": "DAILY_LIMIT",
+       "message": "2026-11-24 예약 합계가 기존 0분 + 요청 240분 = 240분으로 1인 1일 최대 120분을 넘습니다."
+      }
+     ],
+     "expires_at": "2026-11-23T09:30:00+09:00"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 11,
+   "t_ms": 75.056,
+   "event": "attempt_ended",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 45.233,
+   "data": {
+    "obs_id": "OBS-1"
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 75.226,
+   "event": "evidence_added",
+   "run_id": "RUN-82C76573",
+   "call_id": "C-1",
+   "tool_name": "bookings.draft",
+   "data": {
+    "evidence_id": "OBS-1",
+    "kind": "observation",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0"
+   }
+  },
+  {
+   "seq": 13,
+   "t_ms": 77.601,
+   "event": "decision_proposed",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-2",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-82C76573\", \"action\": \"call_tool\", \"tool_name\": \"rules.search\", \"tool_arguments\": {\"query\": \"1인 1일 최대 2시간 · Daily limit: 2 hours per day\", \"k\": 3}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Retrieve the rules this refusal cites so the citation is grounded.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 77.99,
+   "event": "call_proposed",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "query": "1인 1일 최대 2시간 · Daily limit: 2 hours per day",
+     "k": 3
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 15,
+   "t_ms": 78.197,
+   "event": "validation",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 78.419,
+   "event": "attempt_started",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "attempt_total": 2,
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 17,
+   "t_ms": 78.498,
+   "event": "mcp_request",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "rules.search",
+     "arguments": {
+      "query": "1인 1일 최대 2시간 · Daily limit: 2 hours per day",
+      "k": 3
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-82C76573"
+     }
+    }
+   }
+  },
+  {
+   "seq": 18,
+   "t_ms": 112.206,
+   "event": "mcp_response",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "latency_ms": 33.548,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"hits\": [\n    {\n      \"rule_id\": \"R-02\",\n      \"code\": \"DAILY_LIMIT\",\n      \"title\": \"1인 1일 최대 2시간 · Daily limit: 2 hours per day\",\n      \"text\": \"한 사용자는 하루에 최대 2시간(120분)까지 예약할 수 있습니다. 같은 날짜의 스터디룸·세미나실·회의실·장비 예약 시간을 모두 합산하며, 취소된 예약은 합산에서 제외합니다. 합계가 120분을 넘는 새 예약은 거절됩니다.\",\n      \"score\": 0.4713\n    },\n    {\n      \"rule_id\": \"R-01\",\n      \"code\": \"HOURS\",\n      \"title\": \"운영 시간 · Opening hours\",\n      \"text\": \"모든 스터디룸·세미나실·회의실과 공용 장비는 매일 오전 9시부터 오후 10시까지(09:00–22:00) 운영합니다. 예약은 09:00 이후에 시작해야 하며 종료 시각은 22:00를 넘을 수 없습니다. 운영 시간 밖의 시간대는 예약할 수 없습니다.\",\n      \"score\": 0.0512\n    },\n    {\n      \"rule_id\": \"R-03\",\n      \"code\": \"HORIZON\",\n      \"title\": \"예약 가능 기간 · Booking window: 14 days\",\n      \"text\": \"예약은 오늘부터 최대 14일 후 날짜까지 할 수 있습니다. 이미 지난 날짜나 시작 시각이 지난 시간대는 예약할 수 없습니다. 예를 들어 11월 23일에는 12월 7일까지의 날짜를 예약할 수 있습니다.\",\n      \"score\": 0.0411\n    }\n  ],\n  \"corpus_hash\": \"dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "hits": [
+      {
+       "rule_id": "R-02",
+       "code": "DAILY_LIMIT",
+       "title": "1인 1일 최대 2시간 · Daily limit: 2 hours per day",
+       "text": "한 사용자는 하루에 최대 2시간(120분)까지 예약할 수 있습니다. 같은 날짜의 스터디룸·세미나실·회의실·장비 예약 시간을 모두 합산하며, 취소된 예약은 합산에서 제외합니다. 합계가 120분을 넘는 새 예약은 거절됩니다.",
+       "score": 0.4713
+      },
+      {
+       "rule_id": "R-01",
+       "code": "HOURS",
+       "title": "운영 시간 · Opening hours",
+       "text": "모든 스터디룸·세미나실·회의실과 공용 장비는 매일 오전 9시부터 오후 10시까지(09:00–22:00) 운영합니다. 예약은 09:00 이후에 시작해야 하며 종료 시각은 22:00를 넘을 수 없습니다. 운영 시간 밖의 시간대는 예약할 수 없습니다.",
+       "score": 0.0512
+      },
+      {
+       "rule_id": "R-03",
+       "code": "HORIZON",
+       "title": "예약 가능 기간 · Booking window: 14 days",
+       "text": "예약은 오늘부터 최대 14일 후 날짜까지 할 수 있습니다. 이미 지난 날짜나 시작 시각이 지난 시간대는 예약할 수 없습니다. 예를 들어 11월 23일에는 12월 7일까지의 날짜를 예약할 수 있습니다.",
+       "score": 0.0411
+      }
+     ],
+     "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 19,
+   "t_ms": 112.762,
+   "event": "attempt_ended",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 33.548,
+   "data": {
+    "obs_id": "OBS-2"
+   }
+  },
+  {
+   "seq": 20,
+   "t_ms": 112.888,
+   "event": "evidence_added",
+   "run_id": "RUN-82C76573",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "OBS-2",
+    "kind": "observation",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 21,
+   "t_ms": 112.956,
+   "event": "evidence_added",
+   "run_id": "RUN-82C76573",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-02",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 22,
+   "t_ms": 113.016,
+   "event": "evidence_added",
+   "run_id": "RUN-82C76573",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-01",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 23,
+   "t_ms": 113.074,
+   "event": "evidence_added",
+   "run_id": "RUN-82C76573",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-03",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 24,
+   "t_ms": 115.341,
+   "event": "decision_proposed",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-3",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-82C76573\", \"action\": \"stop\", \"tool_name\": null, \"tool_arguments\": {}, \"evidence_refs\": [\"R-02\", \"OBS-1\"], \"evidence_needed\": [], \"decision_basis\": \"The requested booking breaks booking rules.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": \"The requested booking breaks booking rules.\", \"claim_status\": \"supported\", \"response\": \"요청하신 예약은 규칙에 맞지 않아 진행하지 않았어요: 하루 예약 합계가 최대 120분을 넘어요. 같은 날 예약 합계가 120분 이내가 되도록 줄여 보세요 (예: 13:00–15:00). (근거: R-02)\", \"outcome\": \"REFUSED\"}"
+   }
+  },
+  {
+   "seq": 25,
+   "t_ms": 115.851,
+   "event": "validation",
+   "run_id": "RUN-82C76573",
+   "decision_id": "D-3",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출이 아니므로 권한 검사 대상이 없습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     }
+    ]
+   }
+  },
+  {
+   "seq": 26,
+   "t_ms": 116.023,
+   "event": "run_status",
+   "run_id": "RUN-82C76573",
+   "status": "STOPPED",
+   "data": {
+    "outcome": "REFUSED",
+    "stop_reason": "The requested booking breaks booking rules."
+   }
+  },
+  {
+   "seq": 27,
+   "t_ms": 116.07,
+   "event": "final",
+   "run_id": "RUN-82C76573",
+   "status": "STOPPED",
+   "data": {
+    "outcome": "REFUSED",
+    "response": "요청하신 예약은 규칙에 맞지 않아 진행하지 않았어요: 하루 예약 합계가 최대 120분을 넘어요. 같은 날 예약 합계가 120분 이내가 되도록 줄여 보세요 (예: 13:00–15:00). (근거: R-02)",
+    "stop_reason": "The requested booking breaks booking rules."
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 3,
+  "logical_calls": 2,
+  "tool_attempts": 2,
+  "retries": 0
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

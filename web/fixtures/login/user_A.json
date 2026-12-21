@@ -1,0 +1,13 @@
+{
+ "_fixture": true,
+ "user": {
+  "user_id": "user_A",
+  "display_ko": "학생 A (Vision Lab)",
+  "display_ru": "Студент A (Vision Lab)",
+  "team": "VISION",
+  "trained": [
+   "EQ-3DP"
+  ]
+ },
+ "sid": "fixture-user_A"
+}

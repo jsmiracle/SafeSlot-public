@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" class="booting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSlot</title>
+<meta name="description" content="SafeSlot — shared equipment and study-room booking agent; a UI that shows which guarantees hold.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234FD8F2'/%3E%3Cstop offset='.5' stop-color='%238FB4FF'/%3E%3Cstop offset='1' stop-color='%23B69CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%2304141A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='8' width='19' height='17' rx='4'/%3E%3Cpath d='M6.5 13h19M11 5.5v4M21 5.5v4M11.5 18.5l2.6 2.6 5.4-5.4'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+  /* Theme + language before first paint (per-viewer conveniences only; safe without storage). */
+  try {
+    var th = JSON.parse(localStorage.getItem('ss.theme'));
+    if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
+    var lg = JSON.parse(localStorage.getItem('ss.lang'));
+    if (lg === 'ru' || lg === 'ko') document.documentElement.setAttribute('lang', lg);
+  } catch (e) { /* storage unavailable: defaults apply */ }
+  /* 시설물예약하기 (#/book, also an empty or unknown hash) is always light and has no sidebar — from the first paint */
+  var hv = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
+  if (['overview', 'live', 'tools', 'security', 'eval', 'ablation', 'fuzz', 'leak'].indexOf(hv) < 0) {
+    document.documentElement.setAttribute('data-view', 'book');
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+</script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/views/book.css">
+<link rel="stylesheet" href="css/views/overview.css">
+<link rel="stylesheet" href="css/views/live.css">
+<link rel="stylesheet" href="css/views/tools.css">
+<link rel="stylesheet" href="css/views/security.css">
+<link rel="stylesheet" href="css/views/eval.css">
+<link rel="stylesheet" href="css/views/ablation.css">
+<link rel="stylesheet" href="css/views/fuzz.css">
+<link rel="stylesheet" href="css/views/leak.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skiplink" href="#view" data-i18n="shell.skip"></a>
+
+<div class="app">
+  <!-- ═════════════ left navigation (texts filled by js/main.js through i18n) ═════════════ -->
+  <nav class="side" data-i18n-aria="shell.nav_label">
+    <a class="brand" href="#/book">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" style="stroke:var(--on-brand)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5" width="16.8" height="15" rx="3.6"/><path d="M3.6 9.6h16.8M8.2 3v3.6M15.8 3v3.6"/><path d="M8.6 14.6l2.2 2.2 4.6-4.6"/></svg>
+      </span>
+      <span class="wm">SafeSlot</span>
+    </a>
+    <div class="tagline" data-i18n="shell.tagline"></div>
+    <div class="src-badge" id="src-badge" role="status" tabindex="0" hidden></div>
+
+    <ul class="nav" id="nav">
+      <li><a href="#/book" data-view="book" class="nav-simple"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span class="lbl" data-i18n="nav.book"></span></a></li>
+      <!-- the eight expert views, unchanged, as one group "자세히 보기" that opens and closes (closed on 쉬운 예약 until opened; open on every expert view) -->
+      <li class="nav-group">
+        <button type="button" class="nav-k" id="nav-k-expert" aria-expanded="true" aria-controls="nav-expert" data-i18n-tip="nav.group_expert_tip"><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg><span class="t" data-i18n="nav.group_expert"></span><span class="n" aria-hidden="true"></span></button>
+        <ul class="nav nav-sub" id="nav-expert" aria-labelledby="nav-k-expert">
+          <li><a href="#/overview" data-view="overview"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span class="lbl" data-i18n="nav.overview"></span></a></li>
+          <li><a href="#/live" data-view="live"><svg class="ic" aria-hidden="true"><use href="#i-live"/></svg><span class="lbl" data-i18n="nav.live"></span><span class="cnt" hidden></span></a></li>
+          <li><a href="#/tools" data-view="tools"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg><span class="lbl" data-i18n="nav.tools"></span></a></li>
+          <li class="sep" role="presentation"></li>
+          <li><a href="#/security" data-view="security"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="lbl" data-i18n="nav.security"></span></a></li>
+          <li><a href="#/eval" data-view="eval"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span class="lbl" data-i18n="nav.eval"></span></a></li>
+          <li><a href="#/ablation" data-view="ablation"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span class="lbl" data-i18n="nav.ablation"></span></a></li>
+          <li><a href="#/fuzz" data-view="fuzz"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="lbl" data-i18n="nav.fuzz"></span></a></li>
+          <li><a href="#/leak" data-view="leak"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><span class="lbl" data-i18n="nav.leak"></span></a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <section class="flowbox" id="flowbox" aria-labelledby="flow-k">
+      <div class="kicker" id="flow-k" data-i18n="shell.k_flow"></div>
+      <ol>
+        <li data-actor="model" style="--c:var(--a-model)" data-i18n-tip="shell.flow_model_tip" tabindex="0"><i></i><span class="v" data-i18n="shell.flow_model"></span></li>
+        <li data-actor="host" style="--c:var(--a-host)" data-i18n-tip="shell.flow_host_tip" tabindex="0"><i></i><span class="v" data-i18n="shell.flow_host"></span></li>
+        <li data-actor="server" style="--c:var(--a-server)" data-i18n-tip="shell.flow_server_tip" tabindex="0"><i></i><span class="v" data-i18n="shell.flow_server"></span></li>
+        <li data-actor="db" style="--c:var(--a-db)" data-i18n-tip="shell.flow_db_tip" tabindex="0"><i></i><span class="v" data-i18n="shell.flow_db"></span></li>
+      </ol>
+    </section>
+
+    <figure class="thesis">
+      <figcaption class="kicker" data-i18n="shell.k_thesis"></figcaption>
+      <p data-i18n="shell.thesis"></p>
+    </figure>
+
+    <div class="side-foot">
+      <div class="session" data-i18n-tip="shell.session_tip">
+        <div class="who">
+          <span class="av" id="sess-av" aria-hidden="true"></span>
+          <span><b id="sess-name"></b><small id="sess-id"></small></span>
+        </div>
+        <div class="abc" role="radiogroup" id="sess-abc" data-i18n-aria="shell.session_switch">
+          <button type="button" role="radio" data-user="user_A" aria-checked="true"></button><button type="button" role="radio" data-user="user_B" aria-checked="false"></button><button type="button" role="radio" data-user="user_C" aria-checked="false"></button>
+        </div>
+      </div>
+      <div class="prefs">
+        <div class="seg" role="radiogroup" id="lang-seg" data-i18n-aria="shell.lang">
+          <button type="button" role="radio" data-lang="ko" aria-checked="true" lang="ko">KO</button><button type="button" role="radio" data-lang="ru" aria-checked="false" lang="ru">RU</button>
+        </div>
+        <div class="seg" role="radiogroup" id="theme-seg" data-i18n-aria="shell.theme">
+          <button type="button" role="radio" data-theme-set="dark" aria-checked="true" data-i18n-aria="shell.dark" data-i18n-tip="shell.dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button><button type="button" role="radio" data-theme-set="light" aria-checked="false" data-i18n-aria="shell.light" data-i18n-tip="shell.light"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </div>
+      </div>
+      <div class="clock" data-i18n-tip="shell.clock_tip" tabindex="0">
+        <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span><small data-i18n="shell.clock"></small><b id="clock-v"></b></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═════════════ view outlet ═════════════ -->
+  <main id="view" class="main" tabindex="-1"></main>
+</div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">SafeSlot UI는 JavaScript(ES modules)가 필요해요 · Для SafeSlot UI нужен JavaScript (ES modules).</p></noscript>
+</body>
+</html>

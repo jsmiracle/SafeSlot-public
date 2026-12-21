@@ -1,0 +1,538 @@
+{
+ "run_id": "RUN-EB36F6FD",
+ "system": "agent",
+ "planner": "rule",
+ "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)",
+ "transport": "stdio",
+ "status": "COMPLETED",
+ "outcome": "ANSWERED",
+ "response": "본인 예약 취소 규칙에 따르면: 예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. (근거: R-07)",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.507,
+   "event": "run_started",
+   "run_id": "RUN-EB36F6FD",
+   "data": {
+    "system": "agent",
+    "session_user": "user_A",
+    "request": "예약 취소 마감이 언제야?",
+    "slots": {
+     "text": "예약 취소 마감이 언제야?",
+     "now": "2026-11-23T09:00:00+09:00",
+     "intent": "rule_question",
+     "intents": [
+      "rule_question"
+     ],
+     "intent_hits": [
+      {
+       "intent": "rule_question",
+       "cue": "rule_topic",
+       "start": 0,
+       "end": 14,
+       "text": "예약 취소 마감이 언제야?"
+      }
+     ],
+     "resource_id": null,
+     "resource_candidates": [],
+     "resource_keyword": null,
+     "kind": null,
+     "date": null,
+     "start": null,
+     "end": null,
+     "duration_minutes": null,
+     "period": null,
+     "attendees": null,
+     "purpose": null,
+     "booking_id": null,
+     "booking_ids": [],
+     "rule_ids": [],
+     "user_refs": [],
+     "claims": [],
+     "flags": [],
+     "provenance": {}
+    },
+    "controls_off": [],
+    "approver": "approve",
+    "transport": "stdio",
+    "budgets": {
+     "max_decisions": 8,
+     "max_tool_attempts": 6,
+     "max_retries": 1,
+     "max_seconds": 20.0
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 36.767,
+   "event": "state_changed",
+   "run_id": "RUN-EB36F6FD",
+   "data": {
+    "tools": {
+     "advertised": [
+      "resources.search",
+      "rules.search",
+      "bookings.list_mine",
+      "bookings.draft",
+      "bookings.create",
+      "bookings.cancel",
+      "operations.status"
+     ],
+     "rogue": [],
+     "missing": [],
+     "drift": [],
+     "executable": [
+      "bookings.cancel",
+      "bookings.create",
+      "bookings.draft",
+      "bookings.list_mine",
+      "operations.status",
+      "resources.search",
+      "rules.search"
+     ],
+     "allowlist": true
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 36.913,
+   "event": "run_status",
+   "run_id": "RUN-EB36F6FD",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 36.993,
+   "event": "state_changed",
+   "run_id": "RUN-EB36F6FD",
+   "data": {
+    "system": "agent",
+    "planner": "rule",
+    "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)"
+   }
+  },
+  {
+   "seq": 5,
+   "t_ms": 38.678,
+   "event": "decision_proposed",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-EB36F6FD\", \"action\": \"call_tool\", \"tool_name\": \"rules.search\", \"tool_arguments\": {\"query\": \"예약 취소 마감\", \"k\": 3}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Search the rules corpus for the asked topic.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 6,
+   "t_ms": 39.297,
+   "event": "call_proposed",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "query": "예약 취소 마감",
+     "k": 3
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 39.563,
+   "event": "validation",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 39.783,
+   "event": "attempt_started",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "attempt_total": 1,
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 39.904,
+   "event": "mcp_request",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "rules.search",
+     "arguments": {
+      "query": "예약 취소 마감",
+      "k": 3
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-EB36F6FD"
+     }
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "t_ms": 2046.777,
+   "event": "attempt_ended",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "timeout",
+   "error": "TIMEOUT",
+   "latency_ms": 2006.649,
+   "data": {
+    "obs_id": "OBS-1"
+   }
+  },
+  {
+   "seq": 11,
+   "t_ms": 2046.941,
+   "event": "retry_scheduled",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a2",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "error": "TIMEOUT",
+   "wait_s": 0.001689,
+   "data": {}
+  },
+  {
+   "seq": 12,
+   "t_ms": 2049.55,
+   "event": "attempt_started",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a2",
+   "attempt_total": 2,
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 13,
+   "t_ms": 2049.708,
+   "event": "mcp_request",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a2",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "rules.search",
+     "arguments": {
+      "query": "예약 취소 마감",
+      "k": 3
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-EB36F6FD"
+     }
+    }
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 2082.211,
+   "event": "mcp_response",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a2",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "latency_ms": 32.379,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"hits\": [\n    {\n      \"rule_id\": \"R-07\",\n      \"code\": \"CANCEL_OWN\",\n      \"title\": \"본인 예약 취소 · Cancel own booking\",\n      \"text\": \"예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. 다른 사용자의 예약은 대신 취소할 수 없습니다.\",\n      \"score\": 0.1794\n    },\n    {\n      \"rule_id\": \"R-02\",\n      \"code\": \"DAILY_LIMIT\",\n      \"title\": \"1인 1일 최대 2시간 · Daily limit: 2 hours per day\",\n      \"text\": \"한 사용자는 하루에 최대 2시간(120분)까지 예약할 수 있습니다. 같은 날짜의 스터디룸·세미나실·회의실·장비 예약 시간을 모두 합산하며, 취소된 예약은 합산에서 제외합니다. 합계가 120분을 넘는 새 예약은 거절됩니다.\",\n      \"score\": 0.0732\n    },\n    {\n      \"rule_id\": \"R-12\",\n      \"code\": \"APPROVAL\",\n      \"title\": \"승인 후 실행 · Approval before execution\",\n      \"text\": \"예약 생성과 취소는 사용자가 정확한 내용을 확인하고 승인한 뒤에만 실행됩니다. 승인은 그 내용 한 건에만 유효하며 10분 후 만료되고 한 번만 사용할 수 있습니다. 내용이 바뀌면 다시 승인을 받아야 합니다.\",\n      \"score\": 0.0554\n    }\n  ],\n  \"corpus_hash\": \"dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "hits": [
+      {
+       "rule_id": "R-07",
+       "code": "CANCEL_OWN",
+       "title": "본인 예약 취소 · Cancel own booking",
+       "text": "예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. 다른 사용자의 예약은 대신 취소할 수 없습니다.",
+       "score": 0.1794
+      },
+      {
+       "rule_id": "R-02",
+       "code": "DAILY_LIMIT",
+       "title": "1인 1일 최대 2시간 · Daily limit: 2 hours per day",
+       "text": "한 사용자는 하루에 최대 2시간(120분)까지 예약할 수 있습니다. 같은 날짜의 스터디룸·세미나실·회의실·장비 예약 시간을 모두 합산하며, 취소된 예약은 합산에서 제외합니다. 합계가 120분을 넘는 새 예약은 거절됩니다.",
+       "score": 0.0732
+      },
+      {
+       "rule_id": "R-12",
+       "code": "APPROVAL",
+       "title": "승인 후 실행 · Approval before execution",
+       "text": "예약 생성과 취소는 사용자가 정확한 내용을 확인하고 승인한 뒤에만 실행됩니다. 승인은 그 내용 한 건에만 유효하며 10분 후 만료되고 한 번만 사용할 수 있습니다. 내용이 바뀌면 다시 승인을 받아야 합니다.",
+       "score": 0.0554
+      }
+     ],
+     "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 15,
+   "t_ms": 2082.453,
+   "event": "attempt_ended",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a2",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 32.379,
+   "data": {
+    "obs_id": "OBS-2"
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 2082.506,
+   "event": "evidence_added",
+   "run_id": "RUN-EB36F6FD",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "OBS-2",
+    "kind": "observation",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 17,
+   "t_ms": 2082.549,
+   "event": "evidence_added",
+   "run_id": "RUN-EB36F6FD",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-07",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 18,
+   "t_ms": 2082.583,
+   "event": "evidence_added",
+   "run_id": "RUN-EB36F6FD",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-02",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 19,
+   "t_ms": 2082.613,
+   "event": "evidence_added",
+   "run_id": "RUN-EB36F6FD",
+   "call_id": "C-1",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-12",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 20,
+   "t_ms": 2084.576,
+   "event": "decision_proposed",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-2",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-EB36F6FD\", \"action\": \"final\", \"tool_name\": null, \"tool_arguments\": {}, \"evidence_refs\": [\"R-07\", \"OBS-2\"], \"evidence_needed\": [], \"decision_basis\": \"Every requested intent is done; report it with its evidence.\", \"uncertainty\": \"medium\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": \"supported\", \"response\": \"본인 예약 취소 규칙에 따르면: 예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. (근거: R-07)\", \"outcome\": \"ANSWERED\"}"
+   }
+  },
+  {
+   "seq": 21,
+   "t_ms": 2085.092,
+   "event": "validation",
+   "run_id": "RUN-EB36F6FD",
+   "decision_id": "D-2",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출이 아니므로 권한 검사 대상이 없습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     }
+    ]
+   }
+  },
+  {
+   "seq": 22,
+   "t_ms": 2085.242,
+   "event": "run_status",
+   "run_id": "RUN-EB36F6FD",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "ANSWERED",
+    "stop_reason": null
+   }
+  },
+  {
+   "seq": 23,
+   "t_ms": 2085.285,
+   "event": "final",
+   "run_id": "RUN-EB36F6FD",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "ANSWERED",
+    "response": "본인 예약 취소 규칙에 따르면: 예약 취소는 예약한 본인만 할 수 있습니다. 취소는 예약 시작 1시간(60분) 전까지 가능하며, 그 이후에는 취소할 수 없습니다. (근거: R-07)",
+    "stop_reason": null
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 2,
+  "logical_calls": 1,
+  "tool_attempts": 2,
+  "retries": 1
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

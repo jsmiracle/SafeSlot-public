@@ -1,0 +1,115 @@
+/* css/views/overview.css — owned by the 개요 (Overview) view (js/views/overview.js).
+   Selectors are prefixed with .ov- ; shared tokens/components live in css/app.css. */
+
+/* hero: thesis + core flow + facts */
+.ov-hero{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 22px;
+  background:linear-gradient(180deg,var(--brand-tint),transparent 140px),var(--bg-card)}
+.ov-hero .kicker{display:flex;align-items:center;gap:8px}
+.ov-hero .kicker::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--brand)}
+.ov-thesis{margin-top:8px;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--fg-1);max-width:30em}
+.ov-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:14px}
+.ov-flow .step{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px 0 9px;border-radius:999px;background:var(--bg-raised);border:1px solid var(--line-1);font-size:13px;font-weight:650;color:var(--fg-1);white-space:nowrap}
+.ov-flow .step .ac{width:auto}
+.ov-flow .arr{color:var(--fg-3);font:600 13px var(--font-mono)}
+.ov-facts{display:grid;grid-template-columns:repeat(2,minmax(124px,auto));gap:8px}
+.ov-fact{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;background:var(--bg-raised);border:1px solid var(--line-1);min-width:124px}
+.ov-fact b{font-size:22px;font-weight:780;letter-spacing:-.02em;color:var(--fg-1);line-height:1.15}
+.ov-fact span{font-size:12px;font-weight:600;color:var(--fg-2)}
+.ov-fact small{font:500 11.5px var(--font-mono);color:var(--fg-3)}
+
+/* KPI row */
+.ov-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.ov-kpis .kpi{min-height:150px}
+.ov-kpis .kpi-n b{color:var(--fg-1);font-weight:650}
+
+/* architecture diagram */
+.ov-arch .card-b{padding:8px 16px 4px}
+.ov-arch-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--fg-2)}
+.ov-arch-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ov-arch-legend .z{width:14px;height:10px;border-radius:3px}
+.ov-arch-legend .z.untrusted{border:1.5px dashed var(--a-model)}
+.ov-arch-legend .z.trusted{background:var(--brand-tint);border:1px solid var(--brand-line)}
+.ov-arch-legend .z.server{background:var(--bg-raised);border:1px solid var(--line-3)}
+.ov-arch-legend .z.human{border:1.5px solid var(--a-human)}
+.ov-arch-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.ov-arch-plot{min-width:960px}
+.ov-arch-plot svg{display:block;overflow:visible}
+.ov-arch svg text{font-family:var(--font-sans)}
+.ov-arch svg .zone-l{font-size:11px;font-weight:800;letter-spacing:.08em;fill:var(--fg-3)}
+.ov-arch svg .zone-l2{font-size:11.5px;font-weight:620;fill:var(--fg-3);letter-spacing:0} /* Hangul is never tracked */
+.ov-arch svg .zone.untrusted{fill:none;stroke:var(--a-model);stroke-width:1.5;stroke-dasharray:5 4;opacity:.7}
+.ov-arch svg .zone.host{fill:var(--brand-tint);stroke:var(--brand-line);stroke-width:1}
+.ov-arch svg .zone.server{fill:var(--bg-raised);stroke:var(--line-3);stroke-width:1}
+.ov-arch svg .zone.db{fill:var(--bg-raised);stroke:var(--line-3);stroke-width:1}
+.ov-arch svg .node rect.box{fill:var(--bg-card);stroke:var(--line-2);stroke-width:1;transition:stroke var(--dur-1) var(--ease-std),fill var(--dur-1) var(--ease-std)}
+.ov-arch svg .node.untrusted rect.box{stroke:var(--a-model);stroke-dasharray:4 3}
+.ov-arch svg .node.human rect.box{stroke:var(--a-human);stroke-width:1.5}
+.ov-arch svg .node .t{font-size:13px;font-weight:740;fill:var(--fg-1)}
+.ov-arch svg .node .t.sm{font-size:12px}
+.ov-arch svg .node .st{font-size:11.5px;font-weight:540;fill:var(--fg-2)}
+.ov-arch svg .node .st.mono{font-family:var(--font-mono);font-size:11px;font-weight:500}
+.ov-arch svg .node .ac{font-size:11px;font-weight:800;letter-spacing:.08em}
+.ov-arch svg .node .atag{fill:var(--bg-card);stroke-width:1}
+.ov-arch svg .node .numc{fill:var(--bg-card);stroke:var(--brand-line);stroke-width:1.5}
+.ov-arch svg .node .num{font-family:var(--font-mono);font-size:11px;font-weight:700;fill:var(--brand-fg)}
+.ov-arch svg .node{cursor:default;outline:none}
+.ov-arch svg .node:hover rect.box,.ov-arch svg .node.hl rect.box{stroke:var(--brand);fill:var(--brand-tint-2)}
+.ov-arch svg .node:focus-visible rect.box{stroke:var(--brand-fg);stroke-width:2}
+.ov-arch svg .cbadge{cursor:pointer;outline:none}
+.ov-arch svg .cbadge rect{fill:var(--pass-tint);stroke:var(--pass-line);stroke-width:1}
+.ov-arch svg .cbadge circle{fill:var(--pass)}
+.ov-arch svg .cbadge text{font-family:var(--font-mono);font-size:11px;font-weight:700;fill:var(--fg-1)}
+.ov-arch svg .cbadge:hover rect,.ov-arch svg .cbadge.hl rect{fill:var(--brand-tint-2);stroke:var(--brand)}
+.ov-arch svg .cbadge:hover text,.ov-arch svg .cbadge.hl text{fill:var(--brand-fg)}
+.ov-arch svg .cbadge:focus-visible rect{stroke:var(--brand-fg);stroke-width:2}
+.ov-arch svg .edge{fill:none;stroke:var(--line-3);stroke-width:1.5}
+.ov-arch svg .edge.ret{stroke-dasharray:5 4}
+.ov-arch svg .edge.human{stroke:var(--a-human)}
+.ov-arch svg .edge.wire{stroke:var(--a-server);stroke-width:2}
+.ov-arch svg .ah{fill:var(--line-3)}
+.ov-arch svg .ah.human{fill:var(--a-human)}
+.ov-arch svg .ah.wire{fill:var(--a-server)}
+.ov-arch svg .elabel{outline:none}
+.ov-arch svg .elabel rect{fill:var(--bg-card);stroke:var(--line-2);stroke-width:1}
+.ov-arch svg .elabel text{font-size:11.5px;font-weight:650;fill:var(--fg-2)}
+.ov-arch svg .elabel.mono text{font-family:var(--font-mono);font-size:11px;font-weight:600}
+.ov-arch svg .elabel.human rect{stroke:var(--a-human)}
+.ov-arch svg .elabel.human text{fill:var(--a-human)}
+.ov-arch svg .elabel:hover rect,.ov-arch svg .elabel:focus-visible rect{stroke:var(--brand)}
+.ov-arch svg .elabel:focus-visible rect{stroke-width:2}
+.ov-arch svg .dbcyl{fill:var(--bg-card);stroke:var(--a-db);stroke-width:1.5}
+.ov-arch-hint{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--fg-3)}
+.ov-arch-hint .ic{color:var(--info);font-size:14px}
+
+/* how-to steps */
+.ov-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ov-step{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border-radius:14px;background:var(--bg-raised);border:1px solid var(--line-1);min-width:0}
+.ov-step .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 12px var(--font-mono);color:var(--brand-fg);background:var(--bg-card);border:1.5px solid var(--brand-line)}
+.ov-step h3{font-size:15px;font-weight:740;letter-spacing:-.015em;color:var(--fg-1)}
+.ov-step p{font-size:13px;line-height:1.55;color:var(--fg-2);flex:1}
+.ov-step .foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ov-step .foot .wk{margin-left:auto}
+.ov-step a.btn{text-decoration:none}
+.ov-step-top{display:flex;align-items:center;gap:10px}
+.ov-step-top .where{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--fg-3)}
+.ov-step-top .where .ic{font-size:14px}
+
+@media (max-width:1360px){
+  .ov-thesis{font-size:22px}
+  .ov-hero{grid-template-columns:minmax(0,1fr)}
+  .ov-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:1180px){
+  .ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* the running code version under the core flow (ui/version.js) */
+.ov-ver{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+/* phones (≤760px, app.css §10): one column; the architecture plot scrolls inside its card as before */
+@media (max-width:760px){
+  .ov-hero{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}
+  .ov-thesis{font-size:19px}
+  .ov-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov-fact{min-width:0}
+  .ov-kpis{grid-template-columns:minmax(0,1fr)}
+}

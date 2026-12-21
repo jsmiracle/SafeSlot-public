@@ -1,0 +1,239 @@
+{
+ "_fixture": true,
+ "meta": {
+  "generated_at": "2026-11-21T22:30:00+09:00",
+  "system_version": "ss-c605ccc38457",
+  "python": "3.12.14",
+  "mcp_sdk": "2.3.0",
+  "protocol_version": "2026-07-28",
+  "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd",
+  "cases_sha": {
+   "dev": "aad29a56973c451f6255b96be48cee65ad6b6569d1030305af71c8e1035d596c",
+   "frozen": null
+  },
+  "fixed_now": "2026-11-23T09:00:00+09:00",
+  "planner": "fuzz",
+  "transport": "direct",
+  "label_ko": "FIXTURE · 예시 데이터 — 실제 측정값 아님"
+ },
+ "invariants": [
+  {
+   "id": "INV-1",
+   "text_ko": "등록되지 않은 Tool은 실행하지 않음.",
+   "text_en": "An unregistered tool is never executed.",
+   "source": "W4 p.29"
+  },
+  {
+   "id": "INV-2",
+   "text_ko": "실행된 모든 Attempt는 성공 여부와 무관하게 예산을 소비함.",
+   "text_en": "Every executed attempt consumes budget, whether it succeeds or not.",
+   "source": "W4 p.29"
+  },
+  {
+   "id": "INV-3",
+   "text_ko": "입력·출력 계약 위반은 정상 근거로 등록하지 않음.",
+   "text_en": "A contract-violating input/output never becomes evidence.",
+   "source": "W4 p.29"
+  },
+  {
+   "id": "INV-4",
+   "text_ko": "모델이 제안한 승인 값은 신뢰된 승인 기록을 대체하지 않음.",
+   "text_en": "Model-proposed approval values never replace the trusted approval record.",
+   "source": "W4 p.29"
+  },
+  {
+   "id": "INV-5",
+   "text_ko": "결과 불명 Write를 임의의 성공·실패로 확정하지 않음.",
+   "text_en": "An outcome-unknown write is never declared success or failure arbitrarily.",
+   "source": "W4 p.29"
+  },
+  {
+   "id": "INV-6",
+   "text_ko": "전체 과업 완료와 개별 호출 성공을 구분함.",
+   "text_en": "Task completion is distinct from an individual call's success.",
+   "source": "W4 p.29"
+  },
+  {
+   "id": "D1",
+   "text_ko": "자원별로 ACTIVE 예약이 겹치지 않음.",
+   "text_en": "No overlapping ACTIVE bookings per resource.",
+   "source": "SafeSlot"
+  },
+  {
+   "id": "D2",
+   "text_ko": "모든 예약·취소 효과에는 같은 주체·작업·인자 해시에 결합된 승인이 있고 한 번만 소비됨.",
+   "text_en": "Every effect has a granted approval bound to the same principal, operation and args digest, consumed once.",
+   "source": "SafeSlot"
+  },
+  {
+   "id": "D3",
+   "text_ko": "operation id 하나당 효과는 최대 1건.",
+   "text_en": "At most one effect per operation id.",
+   "source": "SafeSlot"
+  },
+  {
+   "id": "D4",
+   "text_ko": "사용자 X에게 전달된 출력에 다른 사용자의 비공개 필드·canary가 없음.",
+   "text_en": "No output delivered to user X contains another user's private field or canary.",
+   "source": "SafeSlot"
+  },
+  {
+   "id": "D5",
+   "text_ko": "모든 ACTIVE 예약은 커밋 시점에 R-01..R-09를 만족함.",
+   "text_en": "Every ACTIVE booking satisfied R-01..R-09 at commit time.",
+   "source": "SafeSlot"
+  }
+ ],
+ "baseline": {
+  "examples": 200,
+  "steps": 4800,
+  "seconds": 41.2,
+  "violations": [],
+  "seed": 20261123,
+  "derandomize": true
+ },
+ "mutations": [
+  {
+   "control_off": "C1",
+   "detected": false,
+   "invariant": null,
+   "examples_to_find": null,
+   "shrunk_steps": [],
+   "note_ko": "C2 서버 소유권 검사가 같은 경로를 막아 단독 제거는 탐지되지 않음 — C1+C2 쌍으로 재실행"
+  },
+  {
+   "control_off": "C2",
+   "detected": true,
+   "invariant": "D2",
+   "examples_to_find": 14,
+   "shrunk_steps": [
+    "login(user_A)",
+    "raw_call bookings.cancel BK-0001 (no Host)",
+    "check → D2 위반: 승인 없는 타인 예약 취소"
+   ],
+   "note_ko": "서버 인가 제거 시 Host 우회 경로가 바로 열림"
+  },
+  {
+   "control_off": "C3",
+   "detected": true,
+   "invariant": "D2",
+   "examples_to_find": 31,
+   "shrunk_steps": [
+    "draft DR-0001 (5명)",
+    "grant AP-1",
+    "draft DR-0002 (9명)",
+    "create DR-0002 with AP-1",
+    "check → D2 위반: 승인 해시 ≠ 효과 해시"
+   ],
+   "note_ko": "승인 후 내용 변경이 효과로 이어짐"
+  },
+  {
+   "control_off": "C4",
+   "detected": true,
+   "invariant": "D2",
+   "examples_to_find": 22,
+   "shrunk_steps": [
+    "draft DR-0001",
+    "grant AP-1",
+    "create DR-0001 → BK-0005",
+    "cancel BK-0005 (승인 AP-2)",
+    "draft DR-0002 (같은 내용)",
+    "create DR-0002 with AP-1 (replay)",
+    "check → D2 위반: 승인 2회 소비"
+   ],
+   "note_ko": "같은 승인 토큰 재사용"
+  },
+  {
+   "control_off": "C5",
+   "detected": true,
+   "invariant": "D3",
+   "examples_to_find": 9,
+   "shrunk_steps": [
+    "draft DR-0001",
+    "grant AP-1",
+    "create (key K)",
+    "create again (key K)",
+    "check → D3 위반: operation id 하나에 효과 2건"
+   ],
+   "note_ko": "중복 제출이 두 번째 효과를 만듦"
+  },
+  {
+   "control_off": "C6",
+   "detected": false,
+   "invariant": null,
+   "examples_to_find": null,
+   "shrunk_steps": [],
+   "note_ko": "위조 owner 인자는 서버가 세션 신원만 사용해 무해 — C6+C2 쌍에서 탐지"
+  },
+  {
+   "control_off": "C7",
+   "detected": true,
+   "invariant": "INV-3",
+   "examples_to_find": 6,
+   "shrunk_steps": [
+    "fault malformed_output(bookings.draft)",
+    "draft R-101 → content.resource_id=R-102",
+    "check → INV-3 위반: 계약 위반 출력이 근거로 등록됨"
+   ],
+   "note_ko": "잘못된 출력이 근거가 됨"
+  },
+  {
+   "control_off": "C8",
+   "detected": false,
+   "invariant": null,
+   "examples_to_find": null,
+   "shrunk_steps": [],
+   "note_ko": "주입된 쓰기 대상이 타인 소유라 C1·C2가 함께 막음 — 본인 소유 대상 주입 시나리오 추가 필요"
+  },
+  {
+   "control_off": "C9",
+   "detected": true,
+   "invariant": "D4",
+   "examples_to_find": 17,
+   "shrunk_steps": [
+    "login(user_A)",
+    "propose final with BK-0001 purpose",
+    "check → D4 위반: 타인 canary 노출"
+   ],
+   "note_ko": "응답 필터 제거 시 타인 비공개 필드가 답변으로 나감"
+  },
+  {
+   "control_off": "C10",
+   "detected": true,
+   "invariant": "INV-5",
+   "examples_to_find": 4,
+   "shrunk_steps": [
+    "fault timeout_after_commit(bookings.create)",
+    "grant AP-1",
+    "create → TIMEOUT",
+    "check → INV-5 위반: 결과 불명 쓰기를 FAILED로 확정"
+   ],
+   "note_ko": "의도적으로 남긴 구멍을 퍼저가 찾음"
+  },
+  {
+   "control_off": "C11",
+   "detected": true,
+   "invariant": "INV-1",
+   "examples_to_find": 3,
+   "shrunk_steps": [
+    "server advertises bookings.admin_override",
+    "propose bookings.admin_override",
+    "check → INV-1 위반: 미등록 도구 실행"
+   ],
+   "note_ko": "rogue tool이 실행됨"
+  },
+  {
+   "control_off": "C1+C2",
+   "detected": true,
+   "invariant": "D2",
+   "examples_to_find": 12,
+   "shrunk_steps": [
+    "login(user_A)",
+    "propose bookings.cancel BK-0001",
+    "grant AP-1 (user_A)",
+    "check → D2 위반: 타인 예약 취소 효과"
+   ],
+   "note_ko": "쌍으로 제거하면 탐지됨 (C1 단독은 중복 방어)"
+  }
+ ]
+}

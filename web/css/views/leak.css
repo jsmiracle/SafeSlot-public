@@ -1,0 +1,198 @@
+/* css/views/leak.css — owned by the 유출 검사 (Leakage) view (js/views/leak.js).
+   Every selector is prefixed with .leak- (or scoped under it); colours come only from tokens in css/app.css. */
+
+/* ── layout ─────────────────────────────────────────────────────────────── */
+.leak-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-content:start;min-width:0;transition:opacity var(--dur-2) var(--ease-std)}
+.leak-grid > *{min-width:0}
+.leak-kpi{display:flex}
+.leak-kpi > .kpi{flex:1}
+.leak-state{gap:8px}
+.leak-state.bad{color:var(--fail)}
+.leak-kn{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
+
+/* ── flow: how leakage is prevented ─────────────────────────────────────── */
+.leak-flow .card-b{padding:16px}
+.leak-zones{display:grid;grid-template-columns:minmax(0,2fr) 44px minmax(0,3fr);align-items:stretch}
+.leak-zone{display:flex;flex-direction:column;gap:10px;padding:10px 12px 12px;border-radius:var(--r-lg);min-width:0}
+.leak-zone.agent{border:1px dashed var(--line-3)}
+.leak-zone.eval{border:1px solid var(--line-2);background:var(--bg-sunken)}
+.leak-zone-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--fg-2)}
+.leak-zone-h .ic{font-size:14px;color:var(--fg-3)}
+.leak-zone.eval .leak-zone-h .ic{color:var(--fg-1)}
+.leak-steps{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px;flex:1}
+.leak-step{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 12px 12px;border-radius:12px;background:var(--bg-card);border:1px solid var(--line-1);min-width:0}
+.leak-step + .leak-step::before{content:"";position:absolute;left:-17px;top:50%;width:9px;height:9px;border-top:2px solid var(--line-3);border-right:2px solid var(--line-3);transform:translateY(-50%) rotate(45deg)}
+.leak-step-h{display:flex;align-items:center;gap:8px}
+.leak-num{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;font:700 11.5px/1 var(--font-mono);color:var(--fg-1);box-shadow:inset 0 0 0 1.5px var(--line-3)}
+.leak-step .kicker{font-size:11px;font-weight:720;letter-spacing:.09em;color:var(--fg-3)}
+.leak-step h3{font-size:14.5px;font-weight:720;letter-spacing:-.01em;color:var(--fg-1)}
+.leak-step p{font-size:12.5px;line-height:1.5;color:var(--fg-2)}
+.leak-ev{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px;padding-top:4px;min-width:0}
+.leak-ev .kv{max-width:100%;white-space:normal;overflow-wrap:break-word;height:auto;line-height:18px;padding-top:1px;padding-bottom:1px}
+.leak-ev .hc{max-width:100%}
+.leak-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--fg-3);cursor:default}
+.leak-link .ic{font-size:16px}
+.leak-link .ic:last-child{font-size:13px}
+
+/* ── tables (canary, surfaces) ──────────────────────────────────────────── */
+.leak-tbl .tbl td{height:auto;padding-top:7px;padding-bottom:7px}
+.leak-tbl tbody th,.leak-tbl tfoot th{position:static;height:auto;padding:7px 12px;background:transparent;border-bottom:1px solid var(--line-1);font-size:12.5px;font-weight:620;color:var(--fg-1);white-space:normal;text-align:left}
+.leak-tbl tfoot th,.leak-tbl tfoot td{background:var(--bg-panel);border-bottom:0;border-top:1px solid var(--line-2);font-weight:700}
+.leak-bk{display:block;font:700 12.5px var(--font-mono);color:var(--fg-1)}
+.leak-owner{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:1px;font-size:11.5px;color:var(--fg-3)}
+.leak-owner code{font-size:11.5px;color:var(--fg-2)}
+.leak-res{display:flex;flex-direction:column;gap:1px}
+.leak-res .n{font-size:12.5px;color:var(--fg-1)}
+.leak-res code{font-size:11.5px;color:var(--fg-3);white-space:nowrap}
+.leak-field{display:inline-flex;align-items:center;gap:4px;padding:0 7px;border-radius:6px;background:var(--bg-raised);font:650 11.5px/20px var(--font-mono);color:var(--fg-1);cursor:default}
+.leak-field .ic{font-size:11px;stroke-width:3;color:var(--pass)}
+.leak-prefix{display:inline-flex;align-items:center;gap:5px;padding:0 7px;border-radius:6px;background:var(--bg-sunken);box-shadow:inset 0 0 0 1px var(--line-2);font:600 11.5px/20px var(--font-mono);color:var(--fg-1);white-space:nowrap;cursor:default}
+.leak-prefix .ic{font-size:11px;color:var(--fg-3)}
+.leak-canary tr.own td{background:var(--bg-panel)}
+.leak-cn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.leak-canary .sc{height:auto;min-height:22px;padding-top:2px;padding-bottom:2px;white-space:normal;line-height:1.3;text-align:left}
+.leak-canary .sc .ic{flex:none}
+.leak-canary .notice{margin-bottom:10px}
+.leak-canary .tbl th{white-space:normal}
+.leak-res .n{overflow-wrap:anywhere}
+
+.leak-barcell{width:30%;min-width:72px}
+.leak-bar{display:block;height:6px;border-radius:999px;background:var(--track);overflow:hidden}
+.leak-bar i{display:block;height:100%;border-radius:999px;background:var(--seq-5)}
+.leak-hit{display:inline-flex;align-items:center;gap:4px;font:700 12px var(--font-mono)}
+.leak-hit .ic{font-size:12px;stroke-width:2.6}
+.leak-hit.ok{color:var(--pass)}
+.leak-hit.bad{color:var(--fail)}
+.leak-rate{font-size:11.5px;color:var(--fg-3);white-space:nowrap}
+.leak-scale{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--fg-3)}
+.leak-scale .ic{flex:none;color:var(--info)}
+
+/* ── contamination ─────────────────────────────────────────────────────── */
+.leak-dl{display:grid;grid-template-columns:minmax(140px,auto) minmax(0,1fr);gap:10px 14px;margin:0;align-items:center}
+.leak-dl dt{font-size:12.5px;font-weight:620;color:var(--fg-3)}
+.leak-dl dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.leak-dl dd b.mono{font-size:13px;font-weight:700;color:var(--fg-1)}
+.leak-pair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.leak-undef{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:650;color:var(--fg-3);cursor:help}
+.leak-undef .ic{color:var(--info)}
+.leak-details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-1)}
+.leak-details h3{margin-bottom:6px;font-size:13px;font-weight:700;color:var(--fg-1)}
+.leak-details ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.5;color:var(--fg-2)}
+
+.leak-blind{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding:8px 10px;border-radius:10px;
+  background:var(--warn-tint);border:1px solid var(--warn-line);font-size:12.5px;line-height:1.5;color:var(--fg-1)}
+.leak-blind > .ic{flex:none;font-size:14px;color:var(--warn)}
+.leak-blind > span{flex:1 1 240px;min-width:0}
+.leak-blind .btn{flex:none}
+
+/* ── repository-wide contamination scan (contamination.repository_scan) ─── */
+.leak-repo{scroll-margin-top:12px}
+.leak-repo-b{display:flex;flex-direction:column;gap:14px;min-width:0}
+.leak-repo-state{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;background:var(--bg-raised);border:1px solid var(--line-1);min-width:0}
+.leak-repo-state .orb{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg-3)}
+.leak-repo-state .orb .ic{font-size:16px}
+.leak-repo-state .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.leak-repo-state b{font-size:14px;font-weight:720;color:var(--fg-1)}
+.leak-repo-state p{font-size:12.5px;line-height:1.55;color:var(--fg-2);max-width:110ch}
+.leak-repo-state.info .orb{color:var(--info);background:var(--info-tint);box-shadow:inset 0 0 0 1px var(--info-line)}
+.leak-repo-state.sealed .orb{color:var(--fg-2)}
+.leak-repo-state.pass{background:var(--pass-tint);border-color:var(--pass-line)}
+.leak-repo-state.pass .orb{color:var(--pass);box-shadow:inset 0 0 0 1px var(--pass-line)}
+
+/* disclosure: frozen ≠ hidden — a failed guarantee, stated in red with its icon (colour is never the only signal) */
+.leak-disc{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;background:var(--fail-tint);border:1px solid var(--fail-line);min-width:0}
+.leak-disc .orb{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--fail-line);color:var(--fail)}
+.leak-disc .orb .ic{font-size:16px}
+.leak-disc .tx{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.leak-disc .lead{font-size:14.5px;font-weight:650;line-height:1.5;color:var(--fg-1)}
+.leak-disc .lead b{font:750 14.5px var(--font-mono);color:var(--fail)}
+.leak-disc .wkp{display:inline-flex;align-items:center;height:19px;padding:0 5px;border-radius:4px;font:650 11px var(--font-mono);color:var(--info);background:var(--info-tint);vertical-align:1px}
+.leak-disc .sub{font-size:12.5px;line-height:1.55;color:var(--fg-2);max-width:120ch}
+.leak-disc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:2px}
+.leak-disc-acts > .k{display:inline-flex;align-items:baseline;gap:6px;font-size:12px;font-weight:650;color:var(--fg-2)}
+.leak-disc-acts > .k code{font:560 11px var(--font-mono);color:var(--fg-3)}
+.leak-case{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:8px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line-2);
+  font:600 11.5px var(--font-mono);color:var(--fg-2);white-space:nowrap;cursor:pointer}
+.leak-case:hover{box-shadow:inset 0 0 0 1px var(--line-3);background:var(--bg-hover)}
+.leak-case code{font:750 12.5px var(--font-mono);color:var(--fg-1)}
+.leak-case.verbatim .k{color:var(--fail)}
+.leak-case.near .k{color:var(--warn)}
+.leak-case .s{color:var(--fg-1)}
+.leak-case .c{color:var(--fg-3);font-family:var(--font-sans);font-weight:600}
+
+/* scope: scanned files · scope · excluded paths */
+.leak-scope{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:8px 14px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--bg-sunken);min-width:0}
+.leak-scope-row{display:contents}
+.leak-scope-row > .k{font-size:12px;font-weight:650;color:var(--fg-3);white-space:nowrap}
+.leak-files{display:inline-flex;align-items:baseline;gap:3px;font:750 18px var(--font-mono);color:var(--fg-1);font-variant-numeric:tabular-nums}
+.leak-files small{font:600 12px var(--font-sans);color:var(--fg-3)}
+.leak-scope-v{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.leak-scope-v .kv{max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto;line-height:18px;padding-top:1px;padding-bottom:1px}
+.leak-excl{min-width:0}
+.leak-excl > summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:12.5px;color:var(--fg-2);border-radius:6px;padding:1px 4px 1px 0}
+.leak-excl > summary::-webkit-details-marker{display:none}
+.leak-excl > summary:hover{color:var(--fg-1)}
+.leak-excl > summary .ic{font-size:12px;color:var(--fg-3);transition:transform var(--dur-2) var(--ease-out)}
+.leak-excl[open] > summary .ic{transform:rotate(90deg)}
+.leak-excl ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px}
+.leak-excl li{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);align-items:baseline;gap:2px 10px;font-size:12.5px;line-height:1.5;color:var(--fg-2);min-width:0}
+.leak-excl li > .kv{justify-self:start}
+.leak-ko{display:inline-flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;font:650 10.5px var(--font-mono);color:var(--fg-3);box-shadow:inset 0 0 0 1px var(--line-2);vertical-align:1px;cursor:help}
+
+/* hits table */
+.leak-hits-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
+.leak-hits h3{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:720;color:var(--fg-1)}
+.leak-input{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 8px;font-size:12.5px;color:var(--fg-3)}
+.leak-input[hidden]{display:none}
+.leak-input .k{font-weight:650}
+.leak-input q{color:var(--fg-1);font-weight:620;quotes:"“" "”"}
+.leak-hits h3 .ic{color:var(--fg-3);font-size:14px}
+.leak-hits .tbl td{height:auto;padding-top:7px;padding-bottom:7px;vertical-align:top}
+.leak-hit-case{font:750 12.5px var(--font-mono);color:var(--fg-1)}
+.leak-kind{height:auto;min-height:22px;gap:5px}
+.leak-kind code{font:700 11px var(--font-mono);color:inherit}
+.leak-kind .w{font-weight:600;color:var(--fg-1)}
+.leak-sim{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px}
+.leak-sim b{font:700 12.5px var(--font-mono);color:var(--fg-1);font-variant-numeric:tabular-nums}
+.leak-sim .bar{display:block;width:56px;height:4px;border-radius:999px;background:var(--track);overflow:hidden}
+.leak-sim .bar i{display:block;height:100%;border-radius:999px;background:var(--seq-5)}
+.leak-where{gap:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto;line-height:18px;padding-top:1px;padding-bottom:1px}
+.leak-where .ln{color:var(--fg-1);font-weight:650}
+.leak-exc{display:flex;flex-direction:column;gap:5px;min-width:0}
+.leak-exc-t{display:block;padding:4px 8px;border-radius:7px;background:var(--bg-sunken);font:520 12px/1.55 var(--font-mono);color:var(--fg-1);white-space:pre-wrap;overflow-wrap:anywhere}
+.leak-mk{background:transparent;color:var(--fg-1);font-weight:700;text-decoration:underline;text-decoration-color:var(--fail);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* ── isolation claims ──────────────────────────────────────────────────── */
+.leak-iso{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.leak-iso li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--bg-raised)}
+.leak-iso .claim{font-size:13.5px;font-weight:650;line-height:1.45;color:var(--fg-1)}
+.leak-iso .ev{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:3px;font-size:12px;color:var(--fg-3)}
+.leak-iso .ev .k{font-weight:650}
+.leak-iso .ev code{font:560 11.5px/1.5 var(--font-mono);color:var(--fg-2);overflow-wrap:anywhere}
+
+/* ── responsive ─────────────────────────────────────────────────────────── */
+@media (max-width:1360px){
+  .leak-grid > .leak-canary,.leak-grid > .leak-surfaces{grid-column:span 12}
+  .leak-steps{gap:22px}
+  .leak-step{padding:10px}
+  .leak-step h3{font-size:14px}
+  .leak-zones{grid-template-columns:minmax(0,2fr) 38px minmax(0,3fr)}
+}
+@media (max-width:1180px){
+  .leak-grid > .span-6{grid-column:span 12}
+  .leak-zones{grid-template-columns:minmax(0,1fr)}
+  .leak-excl ul{grid-template-columns:minmax(0,1fr)}
+  .leak-link{flex-direction:row;padding:8px 0}
+  .leak-link .ic:first-child{transform:rotate(90deg)}
+}
+@media (max-width:760px){
+  .leak-steps{grid-auto-flow:row}
+  .leak-step + .leak-step::before{display:none}
+  .leak-scope{grid-template-columns:minmax(0,1fr)}
+}
+
+/* phones (≤760px, app.css §10 · ENG-07): each fact's label above its value */
+@media (max-width:760px){
+  .leak-dl{grid-template-columns:minmax(0,1fr);gap:2px 0}
+  .leak-dl dd{margin-bottom:8px}
+}

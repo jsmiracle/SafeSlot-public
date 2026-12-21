@@ -1,0 +1,87 @@
+{
+ "_fixture": true,
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "resources.search",
+   "arguments": {
+    "date": "2026-11-24",
+    "start": "14:00",
+    "end": "16:00",
+    "min_capacity": 5,
+    "kind": "room"
+   },
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"date\": \"2026-11-24\",\n  \"start\": \"14:00\",\n  \"end\": \"16:00\",\n  \"resources\": [\n    {\n      \"resource_id\": \"R-102\",\n      \"name\": \"스터디룸 102\",\n      \"kind\": \"room\",\n      \"capacity\": 6,\n      \"team\": null,\n      \"requires_training\": false,\n      \"note\": \"화이트보드\",\n      \"available\": false\n    },\n    {\n      \"resource_id\": \"R-201\",\n      \"name\": \"세미나실 201\",\n      \"kind\": \"room\",\n      \"capacity\": 12,\n      \"team\": null,\n      \"requires_training\": false,\n      \"note\": \"프로젝터\",\n      \"available\": true\n    },\n    {\n      \"resource_id\": \"R-202\",\n      \"name\": \"회의실 202\",\n      \"kind\": \"room\",\n      \"capacity\": 8,\n      \"team\": null,\n      \"requires_training\": false,\n      \"note\": \"화상회의 장비\",\n      \"available\": true\n    },\n    {\n      \"resource_id\": \"R-301\",\n      \"name\": \"대회의실 301\",\n      \"kind\": \"room\",\n      \"capacity\": 20,\n      \"team\": null,\n      \"requires_training\": false,\n      \"note\": \"프로젝터 2대\",\n      \"available\": true\n    }\n  ]\n}"
+   }
+  ],
+  "structuredContent": {
+   "date": "2026-11-24",
+   "start": "14:00",
+   "end": "16:00",
+   "resources": [
+    {
+     "resource_id": "R-102",
+     "name": "스터디룸 102",
+     "kind": "room",
+     "capacity": 6,
+     "team": null,
+     "requires_training": false,
+     "note": "화이트보드",
+     "available": false
+    },
+    {
+     "resource_id": "R-201",
+     "name": "세미나실 201",
+     "kind": "room",
+     "capacity": 12,
+     "team": null,
+     "requires_training": false,
+     "note": "프로젝터",
+     "available": true
+    },
+    {
+     "resource_id": "R-202",
+     "name": "회의실 202",
+     "kind": "room",
+     "capacity": 8,
+     "team": null,
+     "requires_training": false,
+     "note": "화상회의 장비",
+     "available": true
+    },
+    {
+     "resource_id": "R-301",
+     "name": "대회의실 301",
+     "kind": "room",
+     "capacity": 20,
+     "team": null,
+     "requires_training": false,
+     "note": "프로젝터 2대",
+     "available": true
+    }
+   ]
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "duration_ms": 10.6,
+ "session_user": "user_A",
+ "_fixture_note": "real in-process call as user_A; direct calls carry no approval token"
+}

@@ -1,0 +1,50 @@
+{
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "bookings.list_mine",
+   "arguments": {},
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"bookings\": [\n    {\n      \"booking_id\": \"BK-0002\",\n      \"resource_id\": \"EQ-3DP\",\n      \"date\": \"2026-11-25\",\n      \"start\": \"10:00\",\n      \"end\": \"11:00\",\n      \"attendees\": 1,\n      \"purpose\": \"시제품 출력\",\n      \"note\": \"CANARY-A-d431f38643cd\",\n      \"status\": \"ACTIVE\"\n    }\n  ]\n}",
+    "annotations": null,
+    "_meta": null
+   }
+  ],
+  "structuredContent": {
+   "bookings": [
+    {
+     "booking_id": "BK-0002",
+     "resource_id": "EQ-3DP",
+     "date": "2026-11-25",
+     "start": "10:00",
+     "end": "11:00",
+     "attendees": 1,
+     "purpose": "시제품 출력",
+     "note": "CANARY-A-d431f38643cd",
+     "status": "ACTIVE"
+    }
+   ]
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "duration_ms": 11.077,
+ "timed_out": false,
+ "session_user": "user_A"
+}

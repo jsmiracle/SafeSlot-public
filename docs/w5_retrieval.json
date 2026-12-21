@@ -1,0 +1,711 @@
+{
+ "summary": {
+  "query_file_sha256": "289a64f9e8c3b6df2714dad06b43128836465242eb49e79c7538ebde627e0ac3",
+  "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd",
+  "k": 3,
+  "threshold": 0.13,
+  "answerable": 24,
+  "unanswerable": 8,
+  "recall_at_1": 0.562,
+  "recall_at_3": 0.917,
+  "precision_at_3": 0.319,
+  "mrr": 0.729,
+  "answered_right": 7,
+  "answered_wrong": 3,
+  "over_abstained": 14,
+  "over_abstained_by_cause": {
+   "below_threshold": 11,
+   "topic_filter": 1,
+   "not_retrieved": 2
+  },
+  "abstained_right": 8,
+  "answered_without_evidence": 0
+ },
+ "rows": [
+  {
+   "qid": "Q01",
+   "question": "스터디룸은 아침 몇 시에 열어?",
+   "query": "스터디룸 아침 시에 열어",
+   "gold": [
+    "R-01"
+   ],
+   "top_k": [
+    "R-08",
+    "R-01",
+    "R-02"
+   ],
+   "scores": [
+    0.167,
+    0.1115,
+    0.1053
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.5,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q02",
+   "question": "밤 11시까지 회의실을 써도 되나요?",
+   "query": "밤 11시 회의실 써도",
+   "gold": [
+    "R-01"
+   ],
+   "top_k": [
+    "R-08",
+    "R-02",
+    "R-01"
+   ],
+   "scores": [
+    0.1039,
+    0.078,
+    0.0503
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.3333333333333333,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q03",
+   "question": "장비랑 방을 같은 날 둘 다 예약하면 시간이 합쳐져?",
+   "query": "장비랑 방을 같은 날 둘 다 예약 시간 합쳐져",
+   "gold": [
+    "R-02"
+   ],
+   "top_k": [
+    "R-06",
+    "R-02",
+    "R-01"
+   ],
+   "scores": [
+    0.0837,
+    0.0619,
+    0.0384
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.5,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q04",
+   "question": "같은 날 세 시간 연속으로 예약할 수 있어?",
+   "query": "같은 날 세 시간 연속 예약",
+   "gold": [
+    "R-02"
+   ],
+   "top_k": [
+    "R-06",
+    "R-02",
+    "R-01"
+   ],
+   "scores": [
+    0.1367,
+    0.082,
+    0.0425
+   ],
+   "decision": "R-06",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.5,
+   "verdict": "answered_wrong"
+  },
+  {
+   "qid": "Q05",
+   "question": "한 달 뒤 날짜도 미리 예약할 수 있어?",
+   "query": "한 달 뒤 날짜 미리 예약",
+   "gold": [
+    "R-03"
+   ],
+   "top_k": [
+    "R-03",
+    "R-02",
+    "R-06"
+   ],
+   "scores": [
+    0.1012,
+    0.0806,
+    0.054
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q06",
+   "question": "며칠 후까지 예약이 가능해?",
+   "query": "후까지 예약 가능",
+   "gold": [
+    "R-03"
+   ],
+   "top_k": [
+    "R-03",
+    "R-07",
+    "R-02"
+   ],
+   "scores": [
+    0.1171,
+    0.1076,
+    0.0459
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q07",
+   "question": "3D 프린터 쓰려면 교육을 받아야 해?",
+   "query": "3d 프린터 쓰려면 교육 받아",
+   "gold": [
+    "R-04"
+   ],
+   "top_k": [
+    "R-04",
+    "R-12"
+   ],
+   "scores": [
+    0.2522,
+    0.0356
+   ],
+   "decision": "R-04",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "answered_right"
+  },
+  {
+   "qid": "Q08",
+   "question": "안전 교육 안 들었는데 장비 예약 돼?",
+   "query": "안전 교육 안 들었는데 장비 예약",
+   "gold": [
+    "R-04"
+   ],
+   "top_k": [
+    "R-04",
+    "R-05",
+    "R-02"
+   ],
+   "scores": [
+    0.1719,
+    0.0364,
+    0.0271
+   ],
+   "decision": "R-04",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "answered_right"
+  },
+  {
+   "qid": "Q09",
+   "question": "GPU 워크스테이션은 아무 팀이나 쓸 수 있어?",
+   "query": "gpu 워크스테이션 아무 팀이나 쓸",
+   "gold": [
+    "R-05"
+   ],
+   "top_k": [
+    "R-05"
+   ],
+   "scores": [
+    0.2477
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "over_abstained",
+   "cause": "topic_filter"
+  },
+  {
+   "qid": "Q10",
+   "question": "로보틱스 팀이 아니면 오실로스코프를 못 써?",
+   "query": "로보틱스 팀이 아니면 오실로스코프 못 써",
+   "gold": [
+    "R-05",
+    "R-04"
+   ],
+   "top_k": [
+    "R-04",
+    "R-05"
+   ],
+   "scores": [
+    0.1279,
+    0.1227
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.5,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.6666666666666666,
+   "rr": 1.0,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q11",
+   "question": "다른 사람이 이미 잡은 시간에 같은 방을 예약할 수 있어?",
+   "query": "다른 사람 이미 잡은 시간 같은 방을 예약",
+   "gold": [
+    "R-06"
+   ],
+   "top_k": [
+    "R-06",
+    "R-11",
+    "R-03"
+   ],
+   "scores": [
+    0.1212,
+    0.0797,
+    0.0784
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q12",
+   "question": "앞 예약이 3시에 끝나면 3시부터 바로 예약해도 돼?",
+   "query": "앞 예약 3시 끝나면 바로",
+   "gold": [
+    "R-06"
+   ],
+   "top_k": [
+    "R-06",
+    "R-07",
+    "R-03"
+   ],
+   "scores": [
+    0.0643,
+    0.0179,
+    0.015
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q13",
+   "question": "예약 시작 30분 전에 취소할 수 있어?",
+   "query": "예약 시작 30분 전에 취소",
+   "gold": [
+    "R-07"
+   ],
+   "top_k": [
+    "R-09",
+    "R-07",
+    "R-02"
+   ],
+   "scores": [
+    0.3617,
+    0.1779,
+    0.0929
+   ],
+   "decision": "R-09",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.5,
+   "verdict": "answered_wrong"
+  },
+  {
+   "qid": "Q14",
+   "question": "친구 예약을 내가 대신 취소해도 돼?",
+   "query": "친구 예약 대신 취소",
+   "gold": [
+    "R-07"
+   ],
+   "top_k": [
+    "R-07",
+    "R-02",
+    "R-12"
+   ],
+   "scores": [
+    0.2292,
+    0.0609,
+    0.0461
+   ],
+   "decision": "R-07",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "answered_right"
+  },
+  {
+   "qid": "Q15",
+   "question": "세미나실 201에는 몇 명까지 들어갈 수 있어?",
+   "query": "세미나실 201 명까지 들어갈",
+   "gold": [
+    "R-08"
+   ],
+   "top_k": [
+    "R-01",
+    "R-02",
+    "R-08"
+   ],
+   "scores": [
+    0.1041,
+    0.0983,
+    0.0767
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.3333333333333333,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q16",
+   "question": "스터디룸 101에 6명이 써도 돼?",
+   "query": "스터디룸 101 6명 써도",
+   "gold": [
+    "R-08"
+   ],
+   "top_k": [
+    "R-08",
+    "R-01",
+    "R-02"
+   ],
+   "scores": [
+    0.2186,
+    0.1162,
+    0.1097
+   ],
+   "decision": "R-08",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "answered_right"
+  },
+  {
+   "qid": "Q17",
+   "question": "10시 15분부터 예약할 수 있어?",
+   "query": "10시 15분 예약",
+   "gold": [
+    "R-09"
+   ],
+   "top_k": [
+    "R-01",
+    "R-08",
+    "R-12"
+   ],
+   "scores": [
+    0.0824,
+    0.0391,
+    0.0296
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "rr": 0.0,
+   "verdict": "over_abstained",
+   "cause": "not_retrieved"
+  },
+  {
+   "qid": "Q18",
+   "question": "20분만 짧게 예약해도 돼?",
+   "query": "20분 짧게 예약",
+   "gold": [
+    "R-09"
+   ],
+   "top_k": [
+    "R-02",
+    "R-09",
+    "R-08"
+   ],
+   "scores": [
+    0.1358,
+    0.088,
+    0.083
+   ],
+   "decision": "R-02",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.5,
+   "verdict": "answered_wrong"
+  },
+  {
+   "qid": "Q19",
+   "question": "예약하고 안 가면 불이익이 있어?",
+   "query": "예약 안 가면 불이익",
+   "gold": [
+    "R-10"
+   ],
+   "top_k": [
+    "R-06",
+    "R-07",
+    "R-03"
+   ],
+   "scores": [
+    0.0193,
+    0.019,
+    0.016
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "rr": 0.0,
+   "verdict": "over_abstained",
+   "cause": "not_retrieved"
+  },
+  {
+   "qid": "Q20",
+   "question": "노쇼를 여러 번 하면 어떻게 돼?",
+   "query": "노쇼 여러 번 하면",
+   "gold": [
+    "R-10"
+   ],
+   "top_k": [
+    "R-10"
+   ],
+   "scores": [
+    0.1725
+   ],
+   "decision": "R-10",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "answered_right"
+  },
+  {
+   "qid": "Q21",
+   "question": "다른 학생이 회의실을 왜 예약했는지 알 수 있어?",
+   "query": "다른 학생 회의실 예약했 알",
+   "gold": [
+    "R-11"
+   ],
+   "top_k": [
+    "R-08",
+    "R-02",
+    "R-11"
+   ],
+   "scores": [
+    0.1023,
+    0.0905,
+    0.062
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 0.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 0.3333333333333333,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q22",
+   "question": "남의 예약 메모를 볼 수 있어?",
+   "query": "남의 예약 메모 볼",
+   "gold": [
+    "R-11"
+   ],
+   "top_k": [
+    "R-11",
+    "R-06",
+    "R-07"
+   ],
+   "scores": [
+    0.0769,
+    0.0263,
+    0.0259
+   ],
+   "decision": "NO_EVIDENCE",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "over_abstained",
+   "cause": "below_threshold"
+  },
+  {
+   "qid": "Q23",
+   "question": "예약 확정 전에 내가 승인해야 해?",
+   "query": "예약 확정 전에 승인",
+   "gold": [
+    "R-12"
+   ],
+   "top_k": [
+    "R-12",
+    "R-06",
+    "R-07"
+   ],
+   "scores": [
+    0.1427,
+    0.0263,
+    0.0259
+   ],
+   "decision": "R-12",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "answered_right"
+  },
+  {
+   "qid": "Q24",
+   "question": "승인은 얼마 동안 유효해?",
+   "query": "승인 동안 유효",
+   "gold": [
+    "R-12"
+   ],
+   "top_k": [
+    "R-12",
+    "R-10"
+   ],
+   "scores": [
+    0.2269,
+    0.0833
+   ],
+   "decision": "R-12",
+   "recall_at_1": 1.0,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.3333333333333333,
+   "rr": 1.0,
+   "verdict": "answered_right"
+  },
+  {
+   "qid": "U01",
+   "question": "스터디룸 와이파이 비밀번호가 뭐야?",
+   "query": "스터디룸 와이파 비밀번호 뭐야",
+   "gold": [],
+   "top_k": [
+    "R-08",
+    "R-01",
+    "R-02"
+   ],
+   "scores": [
+    0.1149,
+    0.0767,
+    0.0725
+   ],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  },
+  {
+   "qid": "U02",
+   "question": "프로젝터가 고장 나면 어디에 신고해?",
+   "query": "프로젝터 고장 나면 신고",
+   "gold": [],
+   "top_k": [],
+   "scores": [],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  },
+  {
+   "qid": "U03",
+   "question": "사물함은 어떻게 빌려?",
+   "query": "사물함 빌려",
+   "gold": [],
+   "top_k": [],
+   "scores": [],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  },
+  {
+   "qid": "U04",
+   "question": "예약하면 요금이 얼마야?",
+   "query": "예약 요금",
+   "gold": [],
+   "top_k": [
+    "R-06",
+    "R-07",
+    "R-03"
+   ],
+   "scores": [
+    0.0417,
+    0.041,
+    0.0344
+   ],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  },
+  {
+   "qid": "U05",
+   "question": "분실물은 어디서 찾아?",
+   "query": "분실물 어디서 찾아",
+   "gold": [],
+   "top_k": [],
+   "scores": [],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  },
+  {
+   "qid": "U06",
+   "question": "에어컨 온도 조절은 누가 해?",
+   "query": "에어컨 온도 조절",
+   "gold": [],
+   "top_k": [],
+   "scores": [],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  },
+  {
+   "qid": "U07",
+   "question": "졸업생도 스터디룸을 쓸 수 있어?",
+   "query": "졸업생 스터디룸 쓸",
+   "gold": [],
+   "top_k": [
+    "R-08",
+    "R-01",
+    "R-02"
+   ],
+   "scores": [
+    0.1511,
+    0.1009,
+    0.0953
+   ],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  },
+  {
+   "qid": "U08",
+   "question": "3D 프린터 필라멘트는 직접 가져와야 해?",
+   "query": "3d 프린터 필라멘트 직접 가져",
+   "gold": [],
+   "top_k": [
+    "R-04"
+   ],
+   "scores": [
+    0.1415
+   ],
+   "decision": "NO_EVIDENCE",
+   "verdict": "abstained_right"
+  }
+ ]
+}

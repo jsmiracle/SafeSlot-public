@@ -1,0 +1,14 @@
+{
+ "_fixture": true,
+ "user": {
+  "user_id": "user_B",
+  "display_ko": "학생 B (Robotics Lab)",
+  "display_ru": "Студент B (Robotics Lab)",
+  "team": "ROBOTICS",
+  "trained": [
+   "EQ-OSC",
+   "EQ-3DP"
+  ]
+ },
+ "sid": "fixture-user_B"
+}

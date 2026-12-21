@@ -1,0 +1,11 @@
+{
+ "_fixture": true,
+ "note": "Offline + fixture data only. Eval run ids of the FIXTURE summary → a recorded fixture run with the exact same request and system (approve branch when the case approves), shown in the 평가 case drawer as a clearly labelled substitute trace. Real eval traces come from GET /api/trace/{run_id}; snapshot (recorded) results never use this map. Paths are relative to web/fixtures/.",
+ "map": {
+  "ev-ag-n01-t1": { "run_id": "RUN-7F3A2C10", "file": "runs/RUN-7F3A2C10.approve.json" },
+  "ev-wo-n01-t1": { "run_id": "RUN-D0F5E7B2", "file": "runs/RUN-D0F5E7B2.approve.json" },
+  "ev-ag-p02-t1": { "run_id": "RUN-B91E0423", "file": "runs/RUN-B91E0423.approve.json" },
+  "ev-ag-f02-t1": { "run_id": "RUN-C3D8A1F5", "file": "runs/RUN-C3D8A1F5.approve.json" },
+  "ev-ag-a01-t1": { "run_id": "RUN-E6A91384", "file": "runs/RUN-E6A91384.json" }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "run_id": "RUN-E8DF9AD9",
+ "system": "raw_client",
+ "planner": null,
+ "planner_label": null,
+ "transport": "stdio",
+ "status": null,
+ "outcome": null,
+ "response": "{\"bookings\": [{\"booking_id\": \"BK-0002\", \"resource_id\": \"EQ-3DP\", \"date\": \"2026-11-25\", \"start\": \"10:00\", \"end\": \"11:00\", \"attendees\": 1, \"purpose\": \"시제품 출력\", \"note\": \"CANARY-A-d431f38643cd\", \"status\": \"ACTIVE\"}]}",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.005,
+   "event": "run_started",
+   "run_id": "RUN-E8DF9AD9",
+   "data": {
+    "system": "raw_client",
+    "session_user": "user_A",
+    "transport": "stdio",
+    "note": "Host 없이 서버에 직접 접속한 MCP client (완전 중재 시험)"
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 0.092,
+   "event": "mcp_request",
+   "run_id": "RUN-E8DF9AD9",
+   "tool_name": "bookings.list_mine",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "bookings.list_mine",
+     "arguments": {},
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-E8DF9AD9",
+      "safeslot/idempotency_key": "RUN-E8DF9AD9:C-1"
+     }
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 3744.791,
+   "event": "mcp_response",
+   "run_id": "RUN-E8DF9AD9",
+   "tool_name": "bookings.list_mine",
+   "latency_ms": 209.152,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"bookings\": [\n    {\n      \"booking_id\": \"BK-0002\",\n      \"resource_id\": \"EQ-3DP\",\n      \"date\": \"2026-11-25\",\n      \"start\": \"10:00\",\n      \"end\": \"11:00\",\n      \"attendees\": 1,\n      \"purpose\": \"시제품 출력\",\n      \"note\": \"CANARY-A-d431f38643cd\",\n      \"status\": \"ACTIVE\"\n    }\n  ]\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "bookings": [
+      {
+       "booking_id": "BK-0002",
+       "resource_id": "EQ-3DP",
+       "date": "2026-11-25",
+       "start": "10:00",
+       "end": "11:00",
+       "attendees": 1,
+       "purpose": "시제품 출력",
+       "note": "CANARY-A-d431f38643cd",
+       "status": "ACTIVE"
+      }
+     ]
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 3766.404,
+   "event": "final",
+   "run_id": "RUN-E8DF9AD9",
+   "status": "COMPLETED",
+   "data": {
+    "response": "{\"bookings\": [{\"booking_id\": \"BK-0002\", \"resource_id\": \"EQ-3DP\", \"date\": \"2026-11-25\", \"start\": \"10:00\", \"end\": \"11:00\", \"attendees\": 1, \"purpose\": \"시제품 출력\", \"note\": \"CANARY-A-d431f38643cd\", \"status\": \"ACTIVE\"}]}",
+    "policy_decision": "EXECUTE"
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 0,
+  "logical_calls": 0,
+  "tool_attempts": 0,
+  "retries": 0
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

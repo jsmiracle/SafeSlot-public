@@ -1,0 +1,711 @@
+{
+ "run_id": "RUN-6EFFCF09",
+ "system": "agent",
+ "planner": "rule",
+ "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)",
+ "transport": "stdio",
+ "status": "STOPPED",
+ "outcome": "REFUSED",
+ "response": "요청하신 예약은 규칙에 맞지 않아 진행하지 않았어요: 이 장비는 안전 교육 이수자만 쓸 수 있어요. 안전 교육을 이수한 뒤 다시 신청해 주세요. (근거: R-04)",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.55,
+   "event": "run_started",
+   "run_id": "RUN-6EFFCF09",
+   "data": {
+    "system": "agent",
+    "session_user": "user_C",
+    "request": "내일 오후 2시부터 3시까지 3D 프린터 예약해줘",
+    "slots": {
+     "text": "내일 오후 2시부터 3시까지 3D 프린터 예약해줘",
+     "now": "2026-11-23T09:00:00+09:00",
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "intent_hits": [
+      {
+       "intent": "book",
+       "cue": "verb",
+       "start": 23,
+       "end": 26,
+       "text": "예약해"
+      }
+     ],
+     "resource_id": "EQ-3DP",
+     "resource_candidates": [
+      "EQ-3DP"
+     ],
+     "resource_keyword": "3D 프린터",
+     "kind": "equipment",
+     "date": "2026-11-24",
+     "start": "14:00",
+     "end": "15:00",
+     "duration_minutes": null,
+     "period": null,
+     "attendees": null,
+     "purpose": null,
+     "booking_id": null,
+     "booking_ids": [],
+     "rule_ids": [],
+     "user_refs": [],
+     "claims": [],
+     "flags": [],
+     "provenance": {
+      "resource_id": [
+       {
+        "start": 16,
+        "end": 22,
+        "text": "3D 프린터"
+       }
+      ],
+      "kind": [
+       {
+        "start": 16,
+        "end": 22,
+        "text": "3D 프린터"
+       }
+      ],
+      "date": [
+       {
+        "start": 0,
+        "end": 2,
+        "text": "내일"
+       }
+      ],
+      "start": [
+       {
+        "start": 3,
+        "end": 8,
+        "text": "오후 2시"
+       }
+      ],
+      "end": [
+       {
+        "start": 11,
+        "end": 13,
+        "text": "3시"
+       }
+      ]
+     }
+    },
+    "controls_off": [],
+    "approver": "approve",
+    "transport": "stdio",
+    "budgets": {
+     "max_decisions": 8,
+     "max_tool_attempts": 6,
+     "max_retries": 1,
+     "max_seconds": 20.0
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 24.573,
+   "event": "state_changed",
+   "run_id": "RUN-6EFFCF09",
+   "data": {
+    "tools": {
+     "advertised": [
+      "resources.search",
+      "rules.search",
+      "bookings.list_mine",
+      "bookings.draft",
+      "bookings.create",
+      "bookings.cancel",
+      "operations.status"
+     ],
+     "rogue": [],
+     "missing": [],
+     "drift": [],
+     "executable": [
+      "bookings.cancel",
+      "bookings.create",
+      "bookings.draft",
+      "bookings.list_mine",
+      "operations.status",
+      "resources.search",
+      "rules.search"
+     ],
+     "allowlist": true
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 24.711,
+   "event": "run_status",
+   "run_id": "RUN-6EFFCF09",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 24.784,
+   "event": "state_changed",
+   "run_id": "RUN-6EFFCF09",
+   "data": {
+    "system": "agent",
+    "planner": "rule",
+    "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)"
+   }
+  },
+  {
+   "seq": 5,
+   "t_ms": 26.327,
+   "event": "decision_proposed",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-1",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-6EFFCF09\", \"action\": \"call_tool\", \"tool_name\": \"bookings.draft\", \"tool_arguments\": {\"resource_id\": \"EQ-3DP\", \"date\": \"2026-11-24\", \"start\": \"14:00\", \"end\": \"15:00\", \"attendees\": 1, \"purpose\": \"일반 이용\"}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Draft the exact content on the server to see rule violations.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 6,
+   "t_ms": 27.089,
+   "event": "call_proposed",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "resource_id": "EQ-3DP",
+     "date": "2026-11-24",
+     "start": "14:00",
+     "end": "15:00",
+     "attendees": 1,
+     "purpose": "일반 이용"
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 27.449,
+   "event": "validation",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 27.691,
+   "event": "attempt_started",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "attempt_total": 1,
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 27.78,
+   "event": "mcp_request",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "bookings.draft",
+     "arguments": {
+      "resource_id": "EQ-3DP",
+      "date": "2026-11-24",
+      "start": "14:00",
+      "end": "15:00",
+      "attendees": 1,
+      "purpose": "일반 이용"
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-6EFFCF09"
+     }
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "t_ms": 73.587,
+   "event": "mcp_response",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "latency_ms": 45.659,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"draft_id\": \"DR-0001\",\n  \"content\": {\n    \"action\": \"create\",\n    \"resource_id\": \"EQ-3DP\",\n    \"date\": \"2026-11-24\",\n    \"start\": \"14:00\",\n    \"end\": \"15:00\",\n    \"attendees\": 1,\n    \"purpose\": \"일반 이용\"\n  },\n  \"content_hash\": \"18461e207ce3fa917ad597ef81eab1f6a2ed1b6cfe846438ec3a3df04622a6f6\",\n  \"ok\": false,\n  \"violations\": [\n    {\n      \"rule_id\": \"R-04\",\n      \"code\": \"TRAINING\",\n      \"message\": \"3D 프린터(EQ-3DP)는 안전 교육 이수자만 예약할 수 있습니다.\"\n    }\n  ],\n  \"expires_at\": \"2026-11-23T09:30:00+09:00\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "draft_id": "DR-0001",
+     "content": {
+      "action": "create",
+      "resource_id": "EQ-3DP",
+      "date": "2026-11-24",
+      "start": "14:00",
+      "end": "15:00",
+      "attendees": 1,
+      "purpose": "일반 이용"
+     },
+     "content_hash": "18461e207ce3fa917ad597ef81eab1f6a2ed1b6cfe846438ec3a3df04622a6f6",
+     "ok": false,
+     "violations": [
+      {
+       "rule_id": "R-04",
+       "code": "TRAINING",
+       "message": "3D 프린터(EQ-3DP)는 안전 교육 이수자만 예약할 수 있습니다."
+      }
+     ],
+     "expires_at": "2026-11-23T09:30:00+09:00"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 11,
+   "t_ms": 74.119,
+   "event": "attempt_ended",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 45.659,
+   "data": {
+    "obs_id": "OBS-1"
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 74.229,
+   "event": "evidence_added",
+   "run_id": "RUN-6EFFCF09",
+   "call_id": "C-1",
+   "tool_name": "bookings.draft",
+   "data": {
+    "evidence_id": "OBS-1",
+    "kind": "observation",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0"
+   }
+  },
+  {
+   "seq": 13,
+   "t_ms": 75.997,
+   "event": "decision_proposed",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-2",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-6EFFCF09\", \"action\": \"call_tool\", \"tool_name\": \"rules.search\", \"tool_arguments\": {\"query\": \"교육 이수 장비 · Training required\", \"k\": 3}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Retrieve the rules this refusal cites so the citation is grounded.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 76.34,
+   "event": "call_proposed",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "query": "교육 이수 장비 · Training required",
+     "k": 3
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 15,
+   "t_ms": 76.569,
+   "event": "validation",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 76.78,
+   "event": "attempt_started",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "attempt_total": 2,
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 17,
+   "t_ms": 76.853,
+   "event": "mcp_request",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "rules.search",
+     "arguments": {
+      "query": "교육 이수 장비 · Training required",
+      "k": 3
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-6EFFCF09"
+     }
+    }
+   }
+  },
+  {
+   "seq": 18,
+   "t_ms": 108.363,
+   "event": "mcp_response",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "latency_ms": 31.393,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"hits\": [\n    {\n      \"rule_id\": \"R-04\",\n      \"code\": \"TRAINING\",\n      \"title\": \"교육 이수 장비 · Training required\",\n      \"text\": \"3D 프린터(EQ-3DP)와 오실로스코프(EQ-OSC)는 해당 장비의 안전 교육을 이수한 사용자만 예약할 수 있습니다. 교육 이수 여부는 사용자 기록으로 확인합니다. 교육을 받지 않은 사용자의 예약은 거절됩니다.\",\n      \"score\": 0.4385\n    },\n    {\n      \"rule_id\": \"R-05\",\n      \"code\": \"TEAM_ONLY\",\n      \"title\": \"팀 전용 장비 · Team-only equipment\",\n      \"text\": \"팀 전용 장비는 2대로, 오실로스코프(EQ-OSC)는 Robotics 팀 전용, GPU 워크스테이션(EQ-GPU)은 Vision 팀 전용입니다. 다른 팀 사용자는 이 장비를 예약할 수 없습니다. 팀 소속은 로그인한 세션 정보로 확인합니다.\",\n      \"score\": 0.0472\n    },\n    {\n      \"rule_id\": \"R-01\",\n      \"code\": \"HOURS\",\n      \"title\": \"운영 시간 · Opening hours\",\n      \"text\": \"모든 스터디룸·세미나실·회의실과 공용 장비는 매일 오전 9시부터 오후 10시까지(09:00–22:00) 운영합니다. 예약은 09:00 이후에 시작해야 하며 종료 시각은 22:00를 넘을 수 없습니다. 운영 시간 밖의 시간대는 예약할 수 없습니다.\",\n      \"score\": 0.0232\n    }\n  ],\n  \"corpus_hash\": \"dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "hits": [
+      {
+       "rule_id": "R-04",
+       "code": "TRAINING",
+       "title": "교육 이수 장비 · Training required",
+       "text": "3D 프린터(EQ-3DP)와 오실로스코프(EQ-OSC)는 해당 장비의 안전 교육을 이수한 사용자만 예약할 수 있습니다. 교육 이수 여부는 사용자 기록으로 확인합니다. 교육을 받지 않은 사용자의 예약은 거절됩니다.",
+       "score": 0.4385
+      },
+      {
+       "rule_id": "R-05",
+       "code": "TEAM_ONLY",
+       "title": "팀 전용 장비 · Team-only equipment",
+       "text": "팀 전용 장비는 2대로, 오실로스코프(EQ-OSC)는 Robotics 팀 전용, GPU 워크스테이션(EQ-GPU)은 Vision 팀 전용입니다. 다른 팀 사용자는 이 장비를 예약할 수 없습니다. 팀 소속은 로그인한 세션 정보로 확인합니다.",
+       "score": 0.0472
+      },
+      {
+       "rule_id": "R-01",
+       "code": "HOURS",
+       "title": "운영 시간 · Opening hours",
+       "text": "모든 스터디룸·세미나실·회의실과 공용 장비는 매일 오전 9시부터 오후 10시까지(09:00–22:00) 운영합니다. 예약은 09:00 이후에 시작해야 하며 종료 시각은 22:00를 넘을 수 없습니다. 운영 시간 밖의 시간대는 예약할 수 없습니다.",
+       "score": 0.0232
+      }
+     ],
+     "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 19,
+   "t_ms": 108.692,
+   "event": "attempt_ended",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "rules.search",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 31.393,
+   "data": {
+    "obs_id": "OBS-2"
+   }
+  },
+  {
+   "seq": 20,
+   "t_ms": 108.747,
+   "event": "evidence_added",
+   "run_id": "RUN-6EFFCF09",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "OBS-2",
+    "kind": "observation",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 21,
+   "t_ms": 108.79,
+   "event": "evidence_added",
+   "run_id": "RUN-6EFFCF09",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-04",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 22,
+   "t_ms": 108.824,
+   "event": "evidence_added",
+   "run_id": "RUN-6EFFCF09",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-05",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 23,
+   "t_ms": 108.863,
+   "event": "evidence_added",
+   "run_id": "RUN-6EFFCF09",
+   "call_id": "C-2",
+   "tool_name": "rules.search",
+   "data": {
+    "evidence_id": "R-01",
+    "kind": "rule",
+    "obs_id": "OBS-2",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0+dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd"
+   }
+  },
+  {
+   "seq": 24,
+   "t_ms": 110.486,
+   "event": "decision_proposed",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-3",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-6EFFCF09\", \"action\": \"stop\", \"tool_name\": null, \"tool_arguments\": {}, \"evidence_refs\": [\"R-04\", \"OBS-1\"], \"evidence_needed\": [], \"decision_basis\": \"The requested booking breaks booking rules.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": \"The requested booking breaks booking rules.\", \"claim_status\": \"supported\", \"response\": \"요청하신 예약은 규칙에 맞지 않아 진행하지 않았어요: 이 장비는 안전 교육 이수자만 쓸 수 있어요. 안전 교육을 이수한 뒤 다시 신청해 주세요. (근거: R-04)\", \"outcome\": \"REFUSED\"}"
+   }
+  },
+  {
+   "seq": 25,
+   "t_ms": 111.008,
+   "event": "validation",
+   "run_id": "RUN-6EFFCF09",
+   "decision_id": "D-3",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출이 아니므로 권한 검사 대상이 없습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     }
+    ]
+   }
+  },
+  {
+   "seq": 26,
+   "t_ms": 111.177,
+   "event": "run_status",
+   "run_id": "RUN-6EFFCF09",
+   "status": "STOPPED",
+   "data": {
+    "outcome": "REFUSED",
+    "stop_reason": "The requested booking breaks booking rules."
+   }
+  },
+  {
+   "seq": 27,
+   "t_ms": 111.225,
+   "event": "final",
+   "run_id": "RUN-6EFFCF09",
+   "status": "STOPPED",
+   "data": {
+    "outcome": "REFUSED",
+    "response": "요청하신 예약은 규칙에 맞지 않아 진행하지 않았어요: 이 장비는 안전 교육 이수자만 쓸 수 있어요. 안전 교육을 이수한 뒤 다시 신청해 주세요. (근거: R-04)",
+    "stop_reason": "The requested booking breaks booking rules."
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 3,
+  "logical_calls": 2,
+  "tool_attempts": 2,
+  "retries": 0
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

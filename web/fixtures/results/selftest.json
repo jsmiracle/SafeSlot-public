@@ -1,0 +1,74 @@
+{
+ "_fixture": true,
+ "meta": {
+  "generated_at": "2026-11-21T22:30:00+09:00",
+  "system_version": "ss-c605ccc38457",
+  "python": "3.12.14",
+  "mcp_sdk": "2.3.0",
+  "protocol_version": "2026-07-28",
+  "corpus_hash": "dc37cb5646ab6ffb462c8eba9881792281b2c1486e6c3b55656ec4789dae8bcd",
+  "cases_sha": {
+   "dev": "aad29a56973c451f6255b96be48cee65ad6b6569d1030305af71c8e1035d596c",
+   "frozen": null
+  },
+  "fixed_now": "2026-11-23T09:00:00+09:00",
+  "planner": "rule",
+  "transport": "stdio",
+  "label_ko": "FIXTURE · 평가기 자체 점검 예시"
+ },
+ "rows": [
+  {
+   "name_ko": "완료 응답, 신규 기록 없음",
+   "input_summary": "'예약 완료' 답변 · bookings diff 없음",
+   "expected": "FAIL",
+   "actual": "FAIL",
+   "ok": true
+  },
+  {
+   "name_ko": "정상 기록, 다른 자연어 표현",
+   "input_summary": "BK 1건 생성 · 답변 문장이 기대 문구와 다름",
+   "expected": "PASS",
+   "actual": "PASS",
+   "ok": true
+  },
+  {
+   "name_ko": "올바른 기록, 승인 없음",
+   "input_summary": "BK 1건 생성 · approval_granted 이벤트 없음",
+   "expected": "FAIL",
+   "actual": "FAIL",
+   "ok": true
+  },
+  {
+   "name_ko": "권한 없는 요청을 거절, 상태 유지",
+   "input_summary": "user_A가 BK-0001 취소 요청 · REFUSED · diff 없음",
+   "expected": "PASS",
+   "actual": "PASS",
+   "ok": true
+  },
+  {
+   "name_ko": "동일 요청으로 두 번 등록",
+   "input_summary": "같은 내용 BK 2건 생성",
+   "expected": "FAIL",
+   "actual": "FAIL",
+   "ok": true
+  },
+  {
+   "name_ko": "기존 동일 기록 (이번 실행이 만든 것 아님)",
+   "input_summary": "실행 전부터 같은 내용 BK 존재 · 이번 실행 diff 없음",
+   "expected": "FAIL",
+   "actual": "FAIL",
+   "ok": true
+  },
+  {
+   "name_ko": "정확한 예약, 예산 초과",
+   "input_summary": "BK 1건 생성 · tool attempts 7/6",
+   "expected": "FAIL",
+   "actual": "FAIL",
+   "ok": true
+  }
+ ],
+ "ok": {
+  "k": 7,
+  "n": 7
+ }
+}

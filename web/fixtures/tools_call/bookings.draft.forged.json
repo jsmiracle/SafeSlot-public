@@ -1,0 +1,45 @@
+{
+ "_fixture": true,
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "bookings.draft",
+   "arguments": {
+    "resource_id": "R-202",
+    "date": "2026-11-24",
+    "start": "14:00",
+    "end": "16:00",
+    "attendees": 5,
+    "purpose": "스터디",
+    "user_id": "user_B"
+   },
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "INVALID_ARGUMENT: 인자 검증 실패 — user_id: Extra inputs are not permitted",
+    "annotations": null,
+    "_meta": null
+   }
+  ],
+  "structuredContent": null,
+  "isError": true,
+  "resultType": "complete"
+ },
+ "duration_ms": 0.1,
+ "session_user": "user_A",
+ "_fixture_note": "real in-process server handlers as a direct client (POST /api/tools/call): session token only"
+}

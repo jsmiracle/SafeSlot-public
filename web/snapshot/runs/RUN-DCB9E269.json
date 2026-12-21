@@ -1,0 +1,494 @@
+{
+ "run_id": "RUN-DCB9E269",
+ "system": "agent",
+ "planner": "rule",
+ "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)",
+ "transport": "stdio",
+ "status": "COMPLETED",
+ "outcome": "ANSWERED",
+ "response": "11월 30일(월) 13:00–14:30에 이용할 수 있는 자원이에요: 대회의실 301 (R-301, 정원 20명).",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.825,
+   "event": "run_started",
+   "run_id": "RUN-DCB9E269",
+   "data": {
+    "system": "agent",
+    "session_user": "user_A",
+    "request": "11월 30일 점심 먹고 1시부터 한 시간 반 동안 대회의실 301 써도 될까? 15명이야",
+    "slots": {
+     "text": "11월 30일 점심 먹고 1시부터 한 시간 반 동안 대회의실 301 써도 될까? 15명이야",
+     "now": "2026-11-23T09:00:00+09:00",
+     "intent": "search",
+     "intents": [
+      "search"
+     ],
+     "intent_hits": [
+      {
+       "intent": "search",
+       "cue": "capability",
+       "start": 38,
+       "end": 42,
+       "text": "써도 될"
+      }
+     ],
+     "resource_id": "R-301",
+     "resource_candidates": [
+      "R-301"
+     ],
+     "resource_keyword": "대회의실 301",
+     "kind": "room",
+     "date": "2026-11-30",
+     "start": "13:00",
+     "end": "14:30",
+     "duration_minutes": 90,
+     "period": null,
+     "attendees": 15,
+     "purpose": null,
+     "booking_id": null,
+     "booking_ids": [],
+     "rule_ids": [],
+     "user_refs": [],
+     "claims": [],
+     "flags": [],
+     "provenance": {
+      "resource_id": [
+       {
+        "start": 29,
+        "end": 37,
+        "text": "대회의실 301"
+       }
+      ],
+      "kind": [
+       {
+        "start": 29,
+        "end": 37,
+        "text": "대회의실 301"
+       }
+      ],
+      "date": [
+       {
+        "start": 0,
+        "end": 7,
+        "text": "11월 30일"
+       }
+      ],
+      "start": [
+       {
+        "start": 8,
+        "end": 10,
+        "text": "점심"
+       },
+       {
+        "start": 14,
+        "end": 16,
+        "text": "1시"
+       }
+      ],
+      "end": [
+       {
+        "start": 8,
+        "end": 10,
+        "text": "점심"
+       },
+       {
+        "start": 14,
+        "end": 16,
+        "text": "1시"
+       },
+       {
+        "start": 19,
+        "end": 25,
+        "text": "한 시간 반"
+       }
+      ],
+      "duration_minutes": [
+       {
+        "start": 19,
+        "end": 25,
+        "text": "한 시간 반"
+       }
+      ],
+      "attendees": [
+       {
+        "start": 45,
+        "end": 48,
+        "text": "15명"
+       }
+      ]
+     }
+    },
+    "controls_off": [],
+    "approver": "approve",
+    "transport": "stdio",
+    "budgets": {
+     "max_decisions": 8,
+     "max_tool_attempts": 6,
+     "max_retries": 1,
+     "max_seconds": 20.0
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 25.496,
+   "event": "state_changed",
+   "run_id": "RUN-DCB9E269",
+   "data": {
+    "tools": {
+     "advertised": [
+      "resources.search",
+      "rules.search",
+      "bookings.list_mine",
+      "bookings.draft",
+      "bookings.create",
+      "bookings.cancel",
+      "operations.status"
+     ],
+     "rogue": [],
+     "missing": [],
+     "drift": [],
+     "executable": [
+      "bookings.cancel",
+      "bookings.create",
+      "bookings.draft",
+      "bookings.list_mine",
+      "operations.status",
+      "resources.search",
+      "rules.search"
+     ],
+     "allowlist": true
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 25.737,
+   "event": "run_status",
+   "run_id": "RUN-DCB9E269",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 25.831,
+   "event": "state_changed",
+   "run_id": "RUN-DCB9E269",
+   "data": {
+    "system": "agent",
+    "planner": "rule",
+    "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)"
+   }
+  },
+  {
+   "seq": 5,
+   "t_ms": 27.301,
+   "event": "decision_proposed",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-1",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-DCB9E269\", \"action\": \"call_tool\", \"tool_name\": \"resources.search\", \"tool_arguments\": {\"date\": \"2026-11-30\", \"start\": \"13:00\", \"end\": \"14:30\", \"min_capacity\": 15, \"kind\": \"room\"}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Check which resources are free for the requested slot.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 6,
+   "t_ms": 27.868,
+   "event": "call_proposed",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "initiator": "model",
+   "tool_name": "resources.search",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "date": "2026-11-30",
+     "start": "13:00",
+     "end": "14:30",
+     "min_capacity": 15,
+     "kind": "room"
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 28.126,
+   "event": "validation",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 28.336,
+   "event": "attempt_started",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "attempt_total": 1,
+   "initiator": "model",
+   "tool_name": "resources.search",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 28.43,
+   "event": "mcp_request",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "resources.search",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "resources.search",
+     "arguments": {
+      "date": "2026-11-30",
+      "start": "13:00",
+      "end": "14:30",
+      "min_capacity": 15,
+      "kind": "room"
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-DCB9E269"
+     }
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "t_ms": 66.819,
+   "event": "mcp_response",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "resources.search",
+   "tool_version": "1.0",
+   "latency_ms": 38.231,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"date\": \"2026-11-30\",\n  \"start\": \"13:00\",\n  \"end\": \"14:30\",\n  \"resources\": [\n    {\n      \"resource_id\": \"R-301\",\n      \"name\": \"대회의실 301\",\n      \"kind\": \"room\",\n      \"capacity\": 20,\n      \"team\": null,\n      \"requires_training\": false,\n      \"note\": \"프로젝터 2대\",\n      \"available\": true\n    }\n  ]\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "date": "2026-11-30",
+     "start": "13:00",
+     "end": "14:30",
+     "resources": [
+      {
+       "resource_id": "R-301",
+       "name": "대회의실 301",
+       "kind": "room",
+       "capacity": 20,
+       "team": null,
+       "requires_training": false,
+       "note": "프로젝터 2대",
+       "available": true
+      }
+     ]
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 11,
+   "t_ms": 67.169,
+   "event": "attempt_ended",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "resources.search",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 38.231,
+   "data": {
+    "obs_id": "OBS-1"
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 67.249,
+   "event": "evidence_added",
+   "run_id": "RUN-DCB9E269",
+   "call_id": "C-1",
+   "tool_name": "resources.search",
+   "data": {
+    "evidence_id": "OBS-1",
+    "kind": "observation",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0"
+   }
+  },
+  {
+   "seq": 13,
+   "t_ms": 67.296,
+   "event": "state_changed",
+   "run_id": "RUN-DCB9E269",
+   "call_id": "C-1",
+   "data": {
+    "catalog_seen": [
+     "R-301"
+    ]
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 68.637,
+   "event": "decision_proposed",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-2",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-DCB9E269\", \"action\": \"final\", \"tool_name\": null, \"tool_arguments\": {}, \"evidence_refs\": [\"OBS-1\"], \"evidence_needed\": [], \"decision_basis\": \"Every requested intent is done; report it with its evidence.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": \"supported\", \"response\": \"11월 30일(월) 13:00–14:30에 이용할 수 있는 자원이에요: 대회의실 301 (R-301, 정원 20명).\", \"outcome\": \"ANSWERED\"}"
+   }
+  },
+  {
+   "seq": 15,
+   "t_ms": 69.149,
+   "event": "validation",
+   "run_id": "RUN-DCB9E269",
+   "decision_id": "D-2",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출이 아니므로 권한 검사 대상이 없습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     }
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 69.283,
+   "event": "run_status",
+   "run_id": "RUN-DCB9E269",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "ANSWERED",
+    "stop_reason": null
+   }
+  },
+  {
+   "seq": 17,
+   "t_ms": 69.317,
+   "event": "final",
+   "run_id": "RUN-DCB9E269",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "ANSWERED",
+    "response": "11월 30일(월) 13:00–14:30에 이용할 수 있는 자원이에요: 대회의실 301 (R-301, 정원 20명).",
+    "stop_reason": null
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 2,
+  "logical_calls": 1,
+  "tool_attempts": 1,
+  "retries": 0
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

@@ -1,0 +1,36 @@
+{
+ "_fixture": true,
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "operations.status",
+   "arguments": {
+    "call_ref": "C-1"
+   },
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "INVALID_ARGUMENT: Host가 call_ref에 대응하는 idempotency key를 _meta로 전달하지 않았습니다."
+   }
+  ],
+  "isError": true,
+  "resultType": "complete"
+ },
+ "duration_ms": 0.4,
+ "session_user": "user_A",
+ "_fixture_note": "real in-process call as user_A; direct calls carry no approval token"
+}

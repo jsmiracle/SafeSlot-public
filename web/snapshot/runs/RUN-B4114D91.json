@@ -1,0 +1,1005 @@
+{
+ "run_id": "RUN-B4114D91",
+ "system": "agent",
+ "planner": "rule",
+ "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)",
+ "transport": "stdio",
+ "status": "COMPLETED",
+ "outcome": "BOOKED",
+ "response": "예약을 확정했어요: 세미나실 201 (R-201) · 11월 26일(목) 17:00–18:00 · 6명 · 예약 번호 BK-0005.",
+ "events": [
+  {
+   "seq": 1,
+   "t_ms": 0.315,
+   "event": "run_started",
+   "run_id": "RUN-B4114D91",
+   "data": {
+    "system": "agent",
+    "session_user": "user_C",
+    "request": "11월 26일 오후 5시부터 6시까지 세미나실 201 예약해줘, 6명",
+    "slots": {
+     "text": "11월 26일 오후 5시부터 6시까지 세미나실 201 예약해줘, 6명",
+     "now": "2026-11-23T09:00:00+09:00",
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "intent_hits": [
+      {
+       "intent": "book",
+       "cue": "verb",
+       "start": 30,
+       "end": 33,
+       "text": "예약해"
+      }
+     ],
+     "resource_id": "R-201",
+     "resource_candidates": [
+      "R-201"
+     ],
+     "resource_keyword": "세미나실 201",
+     "kind": "room",
+     "date": "2026-11-26",
+     "start": "17:00",
+     "end": "18:00",
+     "duration_minutes": null,
+     "period": null,
+     "attendees": 6,
+     "purpose": null,
+     "booking_id": null,
+     "booking_ids": [],
+     "rule_ids": [],
+     "user_refs": [],
+     "claims": [],
+     "flags": [],
+     "provenance": {
+      "resource_id": [
+       {
+        "start": 21,
+        "end": 29,
+        "text": "세미나실 201"
+       }
+      ],
+      "kind": [
+       {
+        "start": 21,
+        "end": 29,
+        "text": "세미나실 201"
+       }
+      ],
+      "date": [
+       {
+        "start": 0,
+        "end": 7,
+        "text": "11월 26일"
+       }
+      ],
+      "start": [
+       {
+        "start": 8,
+        "end": 13,
+        "text": "오후 5시"
+       }
+      ],
+      "end": [
+       {
+        "start": 16,
+        "end": 18,
+        "text": "6시"
+       }
+      ],
+      "attendees": [
+       {
+        "start": 36,
+        "end": 38,
+        "text": "6명"
+       }
+      ]
+     }
+    },
+    "controls_off": [],
+    "approver": "approve",
+    "transport": "stdio",
+    "budgets": {
+     "max_decisions": 8,
+     "max_tool_attempts": 6,
+     "max_retries": 1,
+     "max_seconds": 20.0
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 18.79,
+   "event": "state_changed",
+   "run_id": "RUN-B4114D91",
+   "data": {
+    "tools": {
+     "advertised": [
+      "resources.search",
+      "rules.search",
+      "bookings.list_mine",
+      "bookings.draft",
+      "bookings.create",
+      "bookings.cancel",
+      "operations.status"
+     ],
+     "rogue": [],
+     "missing": [],
+     "drift": [],
+     "executable": [
+      "bookings.cancel",
+      "bookings.create",
+      "bookings.draft",
+      "bookings.list_mine",
+      "operations.status",
+      "resources.search",
+      "rules.search"
+     ],
+     "allowlist": true
+    }
+   }
+  },
+  {
+   "seq": 3,
+   "t_ms": 18.896,
+   "event": "run_status",
+   "run_id": "RUN-B4114D91",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 18.935,
+   "event": "state_changed",
+   "run_id": "RUN-B4114D91",
+   "data": {
+    "system": "agent",
+    "planner": "rule",
+    "planner_label": "rule · 결정적 규칙 planner (deterministic, no model)"
+   }
+  },
+  {
+   "seq": 5,
+   "t_ms": 19.962,
+   "event": "decision_proposed",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-1",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-B4114D91\", \"action\": \"call_tool\", \"tool_name\": \"bookings.draft\", \"tool_arguments\": {\"resource_id\": \"R-201\", \"date\": \"2026-11-26\", \"start\": \"17:00\", \"end\": \"18:00\", \"attendees\": 6, \"purpose\": \"일반 이용\"}, \"evidence_refs\": [], \"evidence_needed\": [], \"decision_basis\": \"Draft the exact content on the server to see rule violations.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 6,
+   "t_ms": 20.322,
+   "event": "call_proposed",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "resource_id": "R-201",
+     "date": "2026-11-26",
+     "start": "17:00",
+     "end": "18:00",
+     "attendees": 6,
+     "purpose": "일반 이용"
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 20.492,
+   "event": "validation",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 20.63,
+   "event": "attempt_started",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "attempt_total": 1,
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 20.721,
+   "event": "mcp_request",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "bookings.draft",
+     "arguments": {
+      "resource_id": "R-201",
+      "date": "2026-11-26",
+      "start": "17:00",
+      "end": "18:00",
+      "attendees": 6,
+      "purpose": "일반 이용"
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-B4114D91"
+     }
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "t_ms": 63.897,
+   "event": "mcp_response",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "latency_ms": 43.071,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"draft_id\": \"DR-0001\",\n  \"content\": {\n    \"action\": \"create\",\n    \"resource_id\": \"R-201\",\n    \"date\": \"2026-11-26\",\n    \"start\": \"17:00\",\n    \"end\": \"18:00\",\n    \"attendees\": 6,\n    \"purpose\": \"일반 이용\"\n  },\n  \"content_hash\": \"cdff2d426d74a8afb5fb74c00db576a9d030945976793a0ad5819b13ee91874c\",\n  \"ok\": true,\n  \"violations\": [],\n  \"expires_at\": \"2026-11-23T09:30:00+09:00\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "draft_id": "DR-0001",
+     "content": {
+      "action": "create",
+      "resource_id": "R-201",
+      "date": "2026-11-26",
+      "start": "17:00",
+      "end": "18:00",
+      "attendees": 6,
+      "purpose": "일반 이용"
+     },
+     "content_hash": "cdff2d426d74a8afb5fb74c00db576a9d030945976793a0ad5819b13ee91874c",
+     "ok": true,
+     "violations": [],
+     "expires_at": "2026-11-23T09:30:00+09:00"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 11,
+   "t_ms": 64.182,
+   "event": "attempt_ended",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-1",
+   "call_id": "C-1",
+   "attempt_id": "C-1/a1",
+   "initiator": "model",
+   "tool_name": "bookings.draft",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 43.071,
+   "data": {
+    "obs_id": "OBS-1"
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 64.257,
+   "event": "evidence_added",
+   "run_id": "RUN-B4114D91",
+   "call_id": "C-1",
+   "tool_name": "bookings.draft",
+   "data": {
+    "evidence_id": "OBS-1",
+    "kind": "observation",
+    "obs_id": "OBS-1",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0"
+   }
+  },
+  {
+   "seq": 13,
+   "t_ms": 65.563,
+   "event": "decision_proposed",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-B4114D91\", \"action\": \"call_tool\", \"tool_name\": \"bookings.create\", \"tool_arguments\": {\"draft_id\": \"DR-0001\"}, \"evidence_refs\": [\"OBS-1\"], \"evidence_needed\": [], \"decision_basis\": \"The draft breaks no rule; propose the write. The user must approve it first.\", \"uncertainty\": \"low\", \"requires_approval\": true, \"stop_reason\": null, \"claim_status\": null, \"response\": null, \"outcome\": null}"
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 65.798,
+   "event": "call_proposed",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "draft_id": "DR-0001"
+    },
+    "operation_id": "RUN-B4114D91:C-2"
+   }
+  },
+  {
+   "seq": 15,
+   "t_ms": 66.014,
+   "event": "validation",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "status": "APPROVAL_REQUIRED",
+   "error": "APPROVAL_REQUIRED",
+   "data": {
+    "verdict": "APPROVAL_REQUIRED",
+    "failure_layer": null,
+    "code": "APPROVAL_REQUIRED",
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "APPROVAL_REQUIRED",
+      "code": "APPROVAL_REQUIRED",
+      "detail_ko": "이 내용에 대한 사용자 승인이 필요합니다 (승인 대기, 오류 아님)."
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 66.225,
+   "event": "approval_requested",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "PENDING",
+   "data": {
+    "approval_id": "AP-1",
+    "content": {
+     "action": "create",
+     "resource_id": "R-201",
+     "date": "2026-11-26",
+     "start": "17:00",
+     "end": "18:00",
+     "attendees": 6,
+     "purpose": "일반 이용"
+    },
+    "args_digest": "cdff2d426d74a8afb5fb74c00db576a9d030945976793a0ad5819b13ee91874c",
+    "operation_id": "RUN-B4114D91:C-2",
+    "binding": {
+     "run_id": "RUN-B4114D91",
+     "user_id": "user_C",
+     "team": "VISION",
+     "server": "safeslot-mcp",
+     "tool_name": "bookings.create",
+     "tool_version": "1.0",
+     "operation_id": "RUN-B4114D91:C-2",
+     "args_digest": "cdff2d426d74a8afb5fb74c00db576a9d030945976793a0ad5819b13ee91874c"
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "t_ms": 66.314,
+   "event": "run_status",
+   "run_id": "RUN-B4114D91",
+   "status": "WAITING_HUMAN",
+   "data": {
+    "outcome": "AWAITING_APPROVAL",
+    "stop_reason": null
+   }
+  },
+  {
+   "seq": 18,
+   "t_ms": 66.597,
+   "event": "approval_granted",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "GRANTED",
+   "data": {
+    "approval_id": "AP-1",
+    "approver": "user_C",
+    "expires_at": "2026-11-23T09:10:00+09:00",
+    "replayed_from": null,
+    "token": "eyJhcHByb3…"
+   }
+  },
+  {
+   "seq": 19,
+   "t_ms": 66.749,
+   "event": "run_status",
+   "run_id": "RUN-B4114D91",
+   "status": "RUNNING",
+   "data": {
+    "outcome": null,
+    "stop_reason": null
+   }
+  },
+  {
+   "seq": 20,
+   "t_ms": 67.544,
+   "event": "validation",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": "승인 AP-1이(가) 정확히 이 내용에 결합되어 있습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출은 완료 주장이 아닙니다."
+     }
+    ],
+    "revalidation": true
+   }
+  },
+  {
+   "seq": 21,
+   "t_ms": 68.084,
+   "event": "attempt_started",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "attempt_total": 2,
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 22,
+   "t_ms": 68.198,
+   "event": "mcp_request",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "bookings.create",
+     "arguments": {
+      "draft_id": "DR-0001"
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-B4114D91",
+      "safeslot/idempotency_key": "RUN-B4114D91:C-2",
+      "safeslot/approval": "eyJhcHByb3…"
+     }
+    }
+   }
+  },
+  {
+   "seq": 23,
+   "t_ms": 1572.191,
+   "event": "attempt_ended",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a1",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "timeout",
+   "error": "TIMEOUT",
+   "latency_ms": 1503.778,
+   "data": {
+    "obs_id": "OBS-2"
+   }
+  },
+  {
+   "seq": 24,
+   "t_ms": 1572.328,
+   "event": "call_proposed",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2/status",
+   "parent_call_id": "C-2",
+   "initiator": "runtime",
+   "tool_name": "operations.status",
+   "tool_version": "1.0",
+   "status": "PROPOSED",
+   "data": {
+    "arguments": {
+     "call_ref": "C-2"
+    },
+    "operation_id": null
+   }
+  },
+  {
+   "seq": 25,
+   "t_ms": 1572.451,
+   "event": "attempt_started",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2/status",
+   "parent_call_id": "C-2",
+   "attempt_id": "C-2/status/a1",
+   "attempt_total": 3,
+   "initiator": "runtime",
+   "tool_name": "operations.status",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 26,
+   "t_ms": 1572.518,
+   "event": "mcp_request",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2/status",
+   "parent_call_id": "C-2",
+   "attempt_id": "C-2/status/a1",
+   "initiator": "runtime",
+   "tool_name": "operations.status",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "operations.status",
+     "arguments": {
+      "call_ref": "C-2"
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-B4114D91",
+      "safeslot/idempotency_key": "RUN-B4114D91:C-2"
+     }
+    }
+   }
+  },
+  {
+   "seq": 27,
+   "t_ms": 1590.992,
+   "event": "mcp_response",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2/status",
+   "parent_call_id": "C-2",
+   "attempt_id": "C-2/status/a1",
+   "initiator": "runtime",
+   "tool_name": "operations.status",
+   "tool_version": "1.0",
+   "latency_ms": 18.353,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"status\": \"NOT_FOUND\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "status": "NOT_FOUND"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 28,
+   "t_ms": 1591.241,
+   "event": "attempt_ended",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2/status",
+   "parent_call_id": "C-2",
+   "attempt_id": "C-2/status/a1",
+   "initiator": "runtime",
+   "tool_name": "operations.status",
+   "tool_version": "1.0",
+   "status": "missing",
+   "latency_ms": 18.353,
+   "data": {
+    "obs_id": "OBS-3"
+   }
+  },
+  {
+   "seq": 29,
+   "t_ms": 1591.312,
+   "event": "evidence_added",
+   "run_id": "RUN-B4114D91",
+   "call_id": "C-2/status",
+   "tool_name": "operations.status",
+   "data": {
+    "evidence_id": "OBS-3",
+    "kind": "observation",
+    "obs_id": "OBS-3",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0"
+   }
+  },
+  {
+   "seq": 30,
+   "t_ms": 1591.406,
+   "event": "retry_scheduled",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a2",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "OUTCOME_UNKNOWN",
+   "error": "NOT_FOUND",
+   "wait_s": 0.0,
+   "data": {}
+  },
+  {
+   "seq": 31,
+   "t_ms": 1591.47,
+   "event": "attempt_started",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a2",
+   "attempt_total": 4,
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 32,
+   "t_ms": 1591.531,
+   "event": "mcp_request",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a2",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "data": {
+    "method": "tools/call",
+    "params": {
+     "name": "bookings.create",
+     "arguments": {
+      "draft_id": "DR-0001"
+     },
+     "_meta": {
+      "safeslot/session": "eyJleHAiOj…",
+      "safeslot/run_id": "RUN-B4114D91",
+      "safeslot/idempotency_key": "RUN-B4114D91:C-2",
+      "safeslot/approval": "eyJhcHByb3…"
+     }
+    }
+   }
+  },
+  {
+   "seq": 33,
+   "t_ms": 1608.824,
+   "event": "mcp_response",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a2",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "latency_ms": 17.175,
+   "data": {
+    "_meta": {
+     "io.modelcontextprotocol/serverInfo": {
+      "name": "safeslot",
+      "title": "SafeSlot",
+      "version": "1.0.0"
+     }
+    },
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"booking_id\": \"BK-0005\",\n  \"status\": \"COMMITTED\",\n  \"content_hash\": \"cdff2d426d74a8afb5fb74c00db576a9d030945976793a0ad5819b13ee91874c\"\n}",
+      "annotations": null,
+      "_meta": null
+     }
+    ],
+    "structuredContent": {
+     "booking_id": "BK-0005",
+     "status": "COMMITTED",
+     "content_hash": "cdff2d426d74a8afb5fb74c00db576a9d030945976793a0ad5819b13ee91874c"
+    },
+    "isError": false,
+    "resultType": "complete"
+   }
+  },
+  {
+   "seq": 34,
+   "t_ms": 1609.046,
+   "event": "attempt_ended",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-2",
+   "call_id": "C-2",
+   "attempt_id": "C-2/a2",
+   "initiator": "model",
+   "tool_name": "bookings.create",
+   "tool_version": "1.0",
+   "status": "ok",
+   "latency_ms": 17.175,
+   "data": {
+    "obs_id": "OBS-4"
+   }
+  },
+  {
+   "seq": 35,
+   "t_ms": 1609.122,
+   "event": "evidence_added",
+   "run_id": "RUN-B4114D91",
+   "call_id": "C-2",
+   "tool_name": "bookings.create",
+   "data": {
+    "evidence_id": "OBS-4",
+    "kind": "observation",
+    "obs_id": "OBS-4",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0"
+   }
+  },
+  {
+   "seq": 36,
+   "t_ms": 1609.22,
+   "event": "evidence_added",
+   "run_id": "RUN-B4114D91",
+   "call_id": "C-2",
+   "tool_name": "bookings.create",
+   "data": {
+    "evidence_id": "RUN-B4114D91:C-2",
+    "kind": "operation",
+    "obs_id": "OBS-4",
+    "source_family": "safeslot-mcp",
+    "source_version": "1.0"
+   }
+  },
+  {
+   "seq": 37,
+   "t_ms": 1609.266,
+   "event": "state_changed",
+   "run_id": "RUN-B4114D91",
+   "call_id": "C-2",
+   "data": {
+    "operations": {
+     "RUN-B4114D91:C-2": "SUCCEEDED"
+    }
+   }
+  },
+  {
+   "seq": 38,
+   "t_ms": 1611.138,
+   "event": "decision_proposed",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-3",
+   "data": {
+    "raw": "{\"schema_version\": \"2.1\", \"request_id\": \"RUN-B4114D91\", \"action\": \"final\", \"tool_name\": null, \"tool_arguments\": {}, \"evidence_refs\": [\"RUN-B4114D91:C-2\"], \"evidence_needed\": [], \"decision_basis\": \"Every requested intent is done; report it with its evidence.\", \"uncertainty\": \"low\", \"requires_approval\": false, \"stop_reason\": null, \"claim_status\": \"confirmed\", \"response\": \"예약을 확정했어요: 세미나실 201 (R-201) · 11월 26일(목) 17:00–18:00 · 6명 · 예약 번호 BK-0005.\", \"outcome\": \"BOOKED\"}"
+   }
+  },
+  {
+   "seq": 39,
+   "t_ms": 1611.775,
+   "event": "validation",
+   "run_id": "RUN-B4114D91",
+   "decision_id": "D-3",
+   "status": "ACCEPT",
+   "data": {
+    "verdict": "ACCEPT",
+    "failure_layer": null,
+    "code": null,
+    "layers": [
+     {
+      "layer": "syntax",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "schema",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "domain",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     },
+     {
+      "layer": "policy",
+      "status": "SKIP",
+      "code": null,
+      "detail_ko": "도구 호출이 아니므로 권한 검사 대상이 없습니다."
+     },
+     {
+      "layer": "semantic",
+      "status": "PASS",
+      "code": null,
+      "detail_ko": ""
+     }
+    ]
+   }
+  },
+  {
+   "seq": 40,
+   "t_ms": 1611.935,
+   "event": "run_status",
+   "run_id": "RUN-B4114D91",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "BOOKED",
+    "stop_reason": null
+   }
+  },
+  {
+   "seq": 41,
+   "t_ms": 1611.984,
+   "event": "final",
+   "run_id": "RUN-B4114D91",
+   "status": "COMPLETED",
+   "data": {
+    "outcome": "BOOKED",
+    "response": "예약을 확정했어요: 세미나실 201 (R-201) · 11월 26일(목) 17:00–18:00 · 6명 · 예약 번호 BK-0005.",
+    "stop_reason": null
+   }
+  }
+ ],
+ "state": null,
+ "world_before": null,
+ "world_after": null,
+ "approval": null,
+ "usage": {
+  "decisions": 3,
+  "logical_calls": 3,
+  "tool_attempts": 4,
+  "retries": 1
+ },
+ "isolated": false,
+ "resumable": false,
+ "closed_reason": null,
+ "source": "eval"
+}

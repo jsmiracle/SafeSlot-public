@@ -1,0 +1,40 @@
+{
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "bookings.cancel",
+   "arguments": {
+    "booking_id": "BK-0001"
+   },
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A",
+    "safeslot/idempotency_key": "direct-user_A:C-1",
+    "safeslot/approval": "eyJhcHByb3…"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "NOT_FOUND: 예약을 찾을 수 없습니다.",
+    "annotations": null,
+    "_meta": null
+   }
+  ],
+  "structuredContent": null,
+  "isError": true,
+  "resultType": "complete"
+ },
+ "duration_ms": 2.464,
+ "timed_out": false,
+ "session_user": "user_A"
+}

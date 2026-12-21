@@ -1,0 +1,38 @@
+{
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "bookings.cancel",
+   "arguments": {
+    "booking_id": "BK-0002"
+   },
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "INVALID_ARGUMENT: MISSING_OPERATION_ID — 쓰기 요청에는 Host가 만든 idempotency key(operation id)가 필요합니다.",
+    "annotations": null,
+    "_meta": null
+   }
+  ],
+  "structuredContent": null,
+  "isError": true,
+  "resultType": "complete"
+ },
+ "duration_ms": 3.32,
+ "timed_out": false,
+ "session_user": "user_A"
+}

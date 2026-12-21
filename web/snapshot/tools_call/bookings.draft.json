@@ -1,0 +1,58 @@
+{
+ "request_wire": {
+  "method": "tools/call",
+  "params": {
+   "name": "bookings.draft",
+   "arguments": {
+    "resource_id": "R-202",
+    "date": "2026-11-24",
+    "start": "14:00",
+    "end": "16:00",
+    "attendees": 5,
+    "purpose": "스터디"
+   },
+   "_meta": {
+    "safeslot/session": "eyJleHAiOj…",
+    "safeslot/run_id": "direct-user_A"
+   }
+  }
+ },
+ "response_wire": {
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "safeslot",
+    "title": "SafeSlot",
+    "version": "1.0.0"
+   }
+  },
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"draft_id\": \"DR-0001\",\n  \"content\": {\n    \"action\": \"create\",\n    \"resource_id\": \"R-202\",\n    \"date\": \"2026-11-24\",\n    \"start\": \"14:00\",\n    \"end\": \"16:00\",\n    \"attendees\": 5,\n    \"purpose\": \"스터디\"\n  },\n  \"content_hash\": \"4fafeaab1b26f5bac725201626ae2415e044b065c04fd0c671173eed4442c8b2\",\n  \"ok\": true,\n  \"violations\": [],\n  \"expires_at\": \"2026-11-23T09:30:00+09:00\"\n}",
+    "annotations": null,
+    "_meta": null
+   }
+  ],
+  "structuredContent": {
+   "draft_id": "DR-0001",
+   "content": {
+    "action": "create",
+    "resource_id": "R-202",
+    "date": "2026-11-24",
+    "start": "14:00",
+    "end": "16:00",
+    "attendees": 5,
+    "purpose": "스터디"
+   },
+   "content_hash": "4fafeaab1b26f5bac725201626ae2415e044b065c04fd0c671173eed4442c8b2",
+   "ok": true,
+   "violations": [],
+   "expires_at": "2026-11-23T09:30:00+09:00"
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "duration_ms": 102.722,
+ "timed_out": false,
+ "session_user": "user_A"
+}

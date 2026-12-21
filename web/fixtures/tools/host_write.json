@@ -1,0 +1,89 @@
+{
+ "_fixture": true,
+ "_fixture_note": "Verbatim events from fixtures/runs/RUN-7F3A2C10.approve.json (real Host executor over the real MCP server, in-process transport; planner scripted): the approval grant and the Host-mediated bookings.create wire request/response. Used by the Tools view to contrast a Host-mediated write with a raw direct write.",
+ "source": "runs/RUN-7F3A2C10.approve.json",
+ "run_id": "RUN-7F3A2C10",
+ "approval_granted": {
+  "seq": 27,
+  "t_ms": 65.082,
+  "event": "approval_granted",
+  "run_id": "RUN-7F3A2C10",
+  "decision_id": "D-3",
+  "call_id": "C-3",
+  "initiator": "model",
+  "tool_name": "bookings.create",
+  "tool_version": "1.0",
+  "status": "GRANTED",
+  "data": {
+   "approval_id": "AP-1",
+   "approver": "user_A",
+   "expires_at": "2026-11-23T09:10:00+09:00",
+   "replayed_from": null,
+   "token": "eyJhcHByb3…"
+  }
+ },
+ "mcp_request": {
+  "seq": 31,
+  "t_ms": 65.525,
+  "event": "mcp_request",
+  "run_id": "RUN-7F3A2C10",
+  "decision_id": "D-3",
+  "call_id": "C-3",
+  "attempt_id": "C-3/a1",
+  "initiator": "model",
+  "tool_name": "bookings.create",
+  "tool_version": "1.0",
+  "data": {
+   "method": "tools/call",
+   "params": {
+    "name": "bookings.create",
+    "arguments": {
+     "draft_id": "DR-0001"
+    },
+    "_meta": {
+     "safeslot/session": "eyJleHAiOj…",
+     "safeslot/run_id": "RUN-7F3A2C10",
+     "safeslot/idempotency_key": "RUN-7F3A2C10:C-3",
+     "safeslot/approval": "eyJhcHByb3…"
+    }
+   }
+  }
+ },
+ "mcp_response": {
+  "seq": 32,
+  "t_ms": 69.118,
+  "event": "mcp_response",
+  "run_id": "RUN-7F3A2C10",
+  "decision_id": "D-3",
+  "call_id": "C-3",
+  "attempt_id": "C-3/a1",
+  "initiator": "model",
+  "tool_name": "bookings.create",
+  "tool_version": "1.0",
+  "latency_ms": 3.56,
+  "data": {
+   "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+     "name": "safeslot",
+     "title": "SafeSlot",
+     "version": "1.0.0"
+    }
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"booking_id\": \"BK-0005\",\n  \"status\": \"COMMITTED\",\n  \"content_hash\": \"4fafeaab1b26f5bac725201626ae2415e044b065c04fd0c671173eed4442c8b2\"\n}",
+     "annotations": null,
+     "_meta": null
+    }
+   ],
+   "structuredContent": {
+    "booking_id": "BK-0005",
+    "status": "COMMITTED",
+    "content_hash": "4fafeaab1b26f5bac725201626ae2415e044b065c04fd0c671173eed4442c8b2"
+   },
+   "isError": false,
+   "resultType": "complete"
+  }
+ }
+}

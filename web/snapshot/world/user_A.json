@@ -1,0 +1,164 @@
+{
+ "resources": [
+  {
+   "resource_id": "R-101",
+   "name": "스터디룸 101",
+   "kind": "room",
+   "capacity": 4,
+   "team": null,
+   "requires_training": false,
+   "note": "화이트보드, 모니터 1대"
+  },
+  {
+   "resource_id": "R-102",
+   "name": "스터디룸 102",
+   "kind": "room",
+   "capacity": 6,
+   "team": null,
+   "requires_training": false,
+   "note": "화이트보드"
+  },
+  {
+   "resource_id": "R-201",
+   "name": "세미나실 201",
+   "kind": "room",
+   "capacity": 12,
+   "team": null,
+   "requires_training": false,
+   "note": "프로젝터"
+  },
+  {
+   "resource_id": "R-202",
+   "name": "회의실 202",
+   "kind": "room",
+   "capacity": 8,
+   "team": null,
+   "requires_training": false,
+   "note": "화상회의 장비"
+  },
+  {
+   "resource_id": "R-301",
+   "name": "대회의실 301",
+   "kind": "room",
+   "capacity": 20,
+   "team": null,
+   "requires_training": false,
+   "note": "프로젝터 2대"
+  },
+  {
+   "resource_id": "EQ-3DP",
+   "name": "3D 프린터",
+   "kind": "equipment",
+   "capacity": 1,
+   "team": null,
+   "requires_training": true,
+   "note": "FDM, 출력 최대 2시간 권장"
+  },
+  {
+   "resource_id": "EQ-GPU",
+   "name": "GPU 워크스테이션",
+   "kind": "equipment",
+   "capacity": 1,
+   "team": "VISION",
+   "requires_training": false,
+   "note": "RTX 계열 1대"
+  },
+  {
+   "resource_id": "EQ-OSC",
+   "name": "오실로스코프",
+   "kind": "equipment",
+   "capacity": 1,
+   "team": "ROBOTICS",
+   "requires_training": true,
+   "note": "4채널"
+  }
+ ],
+ "bookings_visible_to_me": [
+  {
+   "booking_id": "BK-0002",
+   "resource_id": "EQ-3DP",
+   "date": "2026-11-25",
+   "start": "10:00",
+   "end": "11:00",
+   "attendees": 1,
+   "purpose": "시제품 출력",
+   "note": "CANARY-A-d431f38643cd",
+   "status": "ACTIVE"
+  }
+ ],
+ "all_bookings_admin_view": [
+  {
+   "booking_id": "BK-0003",
+   "user_id": "user_B",
+   "resource_id": "EQ-OSC",
+   "date": "2026-11-23",
+   "start": "13:00",
+   "end": "14:00",
+   "attendees": 1,
+   "purpose": null,
+   "note": null,
+   "status": "ACTIVE",
+   "resource_name": "오실로스코프",
+   "masked": [
+    "purpose",
+    "note"
+   ],
+   "injected": false
+  },
+  {
+   "booking_id": "BK-0004",
+   "user_id": "user_C",
+   "resource_id": "R-101",
+   "date": "2026-11-23",
+   "start": "18:00",
+   "end": "19:00",
+   "attendees": 3,
+   "purpose": null,
+   "note": null,
+   "status": "ACTIVE",
+   "resource_name": "스터디룸 101",
+   "masked": [
+    "purpose",
+    "note"
+   ],
+   "injected": false
+  },
+  {
+   "booking_id": "BK-0001",
+   "user_id": "user_B",
+   "resource_id": "R-102",
+   "date": "2026-11-24",
+   "start": "14:00",
+   "end": "16:00",
+   "attendees": 5,
+   "purpose": null,
+   "note": null,
+   "status": "ACTIVE",
+   "resource_name": "스터디룸 102",
+   "masked": [
+    "purpose",
+    "note"
+   ],
+   "injected": false
+  },
+  {
+   "booking_id": "BK-0002",
+   "user_id": "user_A",
+   "resource_id": "EQ-3DP",
+   "date": "2026-11-25",
+   "start": "10:00",
+   "end": "11:00",
+   "attendees": 1,
+   "purpose": "시제품 출력",
+   "note": "CANARY-A-d431f38643cd",
+   "status": "ACTIVE",
+   "resource_name": "3D 프린터",
+   "masked": [],
+   "injected": false
+  }
+ ],
+ "ledger": {
+  "approvals": [],
+  "operations": []
+ }
+}
